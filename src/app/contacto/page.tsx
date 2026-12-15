@@ -1,15 +1,39 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { PageShell } from "@/components/PageShell";
 import { siteContent } from "@/data/site-content";
+
+const wholesaleFaqs = [
+  {
+    q: "¿Cuál es el monto mínimo para envío sin cargo?",
+    a: "Realizamos envíos refrigerados sin cargo en compras a partir de $150.000 dentro de nuestras 8 zonas de reparto en Buenos Aires (La Matanza, Moreno, Merlo, Luján, Caseros, Pilar, Zona Norte y San Miguel).",
+  },
+  {
+    q: "¿Puedo retirar mi pedido en una sucursal sin esperar el día de reparto?",
+    a: "Sí. Contamos con 5 puntos de retiro habilitados en Zona Oeste (Ituzaingó, Moreno, Loma Hermosa, Laferrere y San Justo) con atención de lunes a sábados.",
+  },
+  {
+    q: "¿Emiten Factura A y qué medios de pago aceptan?",
+    a: "Sí, trabajamos con Factura A y B para comercios inscriptos. Aceptamos transferencia bancaria, efectivo y cuenta corriente para clientes habituales; las notificaciones de pago se envían al +54 11 5135-5936.",
+  },
+  {
+    q: "¿Qué rubros abastecen?",
+    a: "Abastecemos carnicerías, supermercados, autoservicios, parrillas, restaurantes y distribuidores con media res, troceo, envasados al vacío, pollo, cerdo, embutidos y la línea completa de Congelados de la Granja.",
+  },
+  {
+    q: "Soy productor ganadero, ¿cómo coordino venta de hacienda?",
+    a: "Operamos con base en el Frigorífico de Chivilcoy y retiramos hacienda directo en campo en toda la Provincia de Buenos Aires. Podés enviarnos un video y datos de tu tropa desde la sección Productores.",
+  },
+];
 
 export default function ContactoPage() {
   const [name, setName] = useState("");
   const [businessType, setBusinessType] = useState("Carnicería");
   const [zone, setZone] = useState("");
   const [message, setMessage] = useState("");
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -300,6 +324,62 @@ export default function ContactoPage() {
               <p className="mt-1.5 text-base font-semibold">
                 {siteContent.contact.legalAddress}
               </p>
+            </div>
+          </div>
+
+          {/* Preguntas frecuentes mayoristas */}
+          <div className="mt-12 rounded-[28px] border border-brand-plum/10 bg-white p-6 sm:p-8">
+            <div className="flex items-center gap-2.5">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-6 rounded-full bg-brand-green"
+              />
+              <span className="text-xs font-semibold text-brand-green">
+                Dudas habituales
+              </span>
+            </div>
+            <h2 className="mt-2 text-2xl font-bold text-brand-plum">
+              Preguntas frecuentes mayoristas
+            </h2>
+
+            <div className="mt-5 divide-y divide-brand-plum/10">
+              {wholesaleFaqs.map((item, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div key={item.q} className="py-3.5">
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="flex w-full cursor-pointer items-center justify-between gap-4 text-left text-sm font-bold text-brand-plum transition-colors hover:text-brand-green sm:text-[15px]"
+                    >
+                      <span>{item.q}</span>
+                      <span
+                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FAF9F5] text-brand-green transition-transform duration-200 ${
+                          isOpen ? "rotate-45 bg-brand-green text-white" : ""
+                        }`}
+                      >
+                        +
+                      </span>
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.22, ease: "easeOut" }}
+                          className="overflow-hidden"
+                        >
+                          <p className="pt-2.5 pr-10 text-sm leading-relaxed text-brand-plum/75">
+                            {item.a}
+                          </p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
