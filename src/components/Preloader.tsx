@@ -4,12 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 
-const HERO_VIDEOS = [
-  "/videos/slide-1-v2-clean.mp4",
-  "/videos/slide%202.mp4",
-  "/videos/slide%203.mp4",
-  "/videos/slide%204.mp4",
-];
+const HERO_VIDEOS = ["/videos/slide-1-opt.mp4"];
 
 function AnimatedBrandLogoSvg() {
   return (

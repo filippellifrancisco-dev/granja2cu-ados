@@ -36,7 +36,7 @@ export default function ZonasDeEnvioPage() {
       <section className="relative flex min-h-[560px] w-full items-center overflow-hidden bg-[#0A1C13] pb-16 pt-36 sm:min-h-[620px] sm:pb-20 sm:pt-40">
         {/* Video de camiones frigoríficos en loop */}
         <video
-          src="/videos/slide%202.mp4"
+          src="/videos/slide-2-opt.mp4"
           poster={siteContent.images.flota}
           autoPlay
           muted

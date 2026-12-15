@@ -17,8 +17,8 @@ const heroSlides = [
       "Hace más de 50 años acompañamos a negocios como el tuyo, brindando productos frescos, calidad constante y un abastecimiento en el que podés confiar día a día.",
     primaryCta: { label: "Explorar catálogo", href: "/tienda" },
     secondaryCta: { label: "Contacto mayorista", href: "/contacto" },
-    image: siteContent.images.envasado,
-    video: "/videos/slide-1-v2-clean.mp4",
+    image: "/videos/slide-1-poster.jpg",
+    video: "/videos/slide-1-opt.mp4",
   },
   {
     id: "flota",
@@ -31,7 +31,7 @@ const heroSlides = [
     primaryCta: { label: "Ver zonas de envío", href: "/zonas-de-envio" },
     secondaryCta: { label: "Puntos de retiro", href: "/puntos-de-retiro" },
     image: siteContent.images.flota,
-    video: "/videos/slide%202.mp4",
+    video: "/videos/slide-2-opt.mp4",
   },
   {
     id: "reses",
@@ -44,7 +44,7 @@ const heroSlides = [
     primaryCta: { label: "Ver productos", href: "/tienda" },
     secondaryCta: { label: "Contacto mayorista", href: "/contacto" },
     image: siteContent.images.mediaRes,
-    video: "/videos/slide%203.mp4",
+    video: "/videos/slide-3-opt.mp4",
   },
   {
     id: "vacio",
@@ -57,7 +57,7 @@ const heroSlides = [
     primaryCta: { label: "Conocé nuestra historia", href: "/nosotros" },
     secondaryCta: { label: "Explorar catálogo", href: "/tienda" },
     image: siteContent.images.envasado,
-    video: "/videos/slide%204.mp4",
+    video: "/videos/slide-4-opt.mp4",
   },
 ];
 
@@ -223,7 +223,12 @@ export function Hero() {
                     }}
                     src={slide.video}
                     poster={slide.image}
-                    preload="auto"
+                    preload={
+                      idx === activeIdx ||
+                      idx === (activeIdx + 1) % heroSlides.length
+                        ? "auto"
+                        : "metadata"
+                    }
                     autoPlay={idx === 0}
                     muted
                     playsInline
