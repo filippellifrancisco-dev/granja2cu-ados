@@ -2,25 +2,67 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #443e62;
+  --brand-green: #078d39;
+  --brand-green-hover: #06752f;
+  --brand-red: #db1d18;
+  --brand-red-hover: #bd1814;
+  --brand-yellow: #edd43e;
+  --brand-plum: #443e62;
+  --brand-plum-hover: #35304e;
+  --surface-soft: #faf9f5;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand-green: var(--brand-green);
+  --color-brand-green-hover: var(--brand-green-hover);
+  --color-brand-red: var(--brand-red);
+  --color-brand-red-hover: var(--brand-red-hover);
+  --color-brand-yellow: var(--brand-yellow);
+  --color-brand-plum: var(--brand-plum);
+  --color-brand-plum-hover: var(--brand-plum-hover);
+  --color-surface-soft: var(--surface-soft);
+  --font-sans: var(--font-sf-pro-rounded), -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  letter-spacing: normal;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sf-pro-rounded), -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: normal;
+  overflow-x: hidden;
+}
+
+.hero-dot-grid {
+  background-image: radial-gradient(rgba(68, 62, 98, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
