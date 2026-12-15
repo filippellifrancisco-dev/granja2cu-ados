@@ -4,8 +4,6 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 
-const HERO_VIDEOS = ["/videos/slide-1-opt.mp4"];
-
 function AnimatedBrandLogoSvg() {
   return (
     <svg
@@ -150,36 +148,26 @@ export function Preloader() {
       }
     }, 3600);
 
-    // Precarga real en segundo plano de los 4 videos del Hero
-    const videoElements = HERO_VIDEOS.map((src, index) => {
-      const video = document.createElement("video");
-      video.preload = "auto";
-      video.muted = true;
-      video.playsInline = true;
-      video.src = src;
+    // En páginas que no son Home no esperamos el video del Hero
+    if (pathname !== "/") {
+      primaryReady.current = true;
+    }
 
-      const onReady = () => {
-        if (index === 0) {
-          primaryReady.current = true;
-          tryDismiss();
-        }
-      };
-
-      video.addEventListener("canplaythrough", onReady, { once: true });
-      video.addEventListener("loadeddata", onReady, { once: true });
-      video.addEventListener("error", onReady, { once: true });
-      video.load();
-      return video;
+    // Escuchamos al <video> real del Hero para no duplicar la descarga de slide-1-opt.mp4
+    const onHeroReady = () => {
+      primaryReady.current = true;
+      tryDismiss();
+    };
+    window.addEventListener("granja2:hero-video-ready", onHeroReady, {
+      once: true,
     });
 
     return () => {
       clearTimeout(minTimer);
       clearTimeout(maxTimer);
-      videoElements.forEach((v) => {
-        v.src = "";
-      });
+      window.removeEventListener("granja2:hero-video-ready", onHeroReady);
     };
-  }, [isAdmin]);
+  }, [isAdmin, pathname]);
 
   if (isAdmin) return null;
 

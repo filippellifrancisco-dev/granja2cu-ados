@@ -8,37 +8,22 @@ import "./globals.css";
 const sfProRounded = localFont({
   src: [
     {
-      path: "../../fonts/SF-Pro-Rounded-Ultralight.otf",
-      weight: "100",
-      style: "normal",
-    },
-    {
-      path: "../../fonts/SF-Pro-Rounded-Thin.otf",
-      weight: "200",
-      style: "normal",
-    },
-    {
-      path: "../../fonts/SF-Pro-Rounded-Light.otf",
-      weight: "300",
-      style: "normal",
-    },
-    {
-      path: "../../fonts/SF-Pro-Rounded-Regular.otf",
+      path: "../../fonts/SF-Pro-Rounded-Regular.woff2",
       weight: "400",
       style: "normal",
     },
     {
-      path: "../../fonts/SF-Pro-Rounded-Medium.otf",
+      path: "../../fonts/SF-Pro-Rounded-Medium.woff2",
       weight: "500",
       style: "normal",
     },
     {
-      path: "../../fonts/SF-Pro-Rounded-Semibold.otf",
+      path: "../../fonts/SF-Pro-Rounded-Semibold.woff2",
       weight: "600",
       style: "normal",
     },
     {
-      path: "../../fonts/SF-Pro-Rounded-Bold.otf",
+      path: "../../fonts/SF-Pro-Rounded-Bold.woff2",
       weight: "700",
       style: "normal",
     },

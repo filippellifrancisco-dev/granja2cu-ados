@@ -238,7 +238,19 @@ export function Hero() {
                     autoPlay={idx === 0}
                     muted
                     playsInline
+                    onLoadedData={() => {
+                      if (idx === 0) {
+                        window.dispatchEvent(
+                          new Event("granja2:hero-video-ready")
+                        );
+                      }
+                    }}
                     onCanPlayThrough={() => {
+                      if (idx === 0) {
+                        window.dispatchEvent(
+                          new Event("granja2:hero-video-ready")
+                        );
+                      }
                       if (idx < heroSlides.length - 1) {
                         setLoadedUpTo((prev) => Math.max(prev, idx + 1));
                       }
