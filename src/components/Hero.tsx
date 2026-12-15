@@ -153,12 +153,22 @@ const slide1RotatingPhrases = [
 
 export function Hero() {
   const [activeIdx, setActiveIdx] = useState(0);
+  const [loadedUpTo, setLoadedUpTo] = useState(0);
   const [phraseIdx, setPhraseIdx] = useState(0);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
   const currentSlide = heroSlides[activeIdx];
   const isCentered = currentSlide.centered;
   const hasVideo = Boolean(currentSlide.video);
+
+  // Respaldo de cascada secuencial: si un navegador no dispara canplaythrough en un video pausado, destraba el siguiente a los 2.5s
+  useEffect(() => {
+    if (loadedUpTo >= heroSlides.length - 1) return;
+    const cascadeFallback = setTimeout(() => {
+      setLoadedUpTo((prev) => Math.min(heroSlides.length - 1, prev + 1));
+    }, 2500);
+    return () => clearTimeout(cascadeFallback);
+  }, [loadedUpTo]);
 
   // En la Slide 1 rota suavemente entre los 4 segmentos mientras corre el video de 10s
   useEffect(() => {
@@ -205,6 +215,7 @@ export function Hero() {
         >
           {heroSlides.map((slide, idx) => {
             const isSlideActive = idx === activeIdx;
+            const shouldLoad = idx <= loadedUpTo || isSlideActive;
             return (
               <motion.div
                 key={slide.id}
@@ -221,17 +232,17 @@ export function Hero() {
                     ref={(el) => {
                       videoRefs.current[idx] = el;
                     }}
-                    src={slide.video}
+                    src={shouldLoad ? slide.video : undefined}
                     poster={slide.image}
-                    preload={
-                      idx === activeIdx ||
-                      idx === (activeIdx + 1) % heroSlides.length
-                        ? "auto"
-                        : "metadata"
-                    }
+                    preload={shouldLoad ? "auto" : "none"}
                     autoPlay={idx === 0}
                     muted
                     playsInline
+                    onCanPlayThrough={() => {
+                      if (idx < heroSlides.length - 1) {
+                        setLoadedUpTo((prev) => Math.max(prev, idx + 1));
+                      }
+                    }}
                     onEnded={() => {
                       if (idx === activeIdx) {
                         setActiveIdx((prev) => (prev + 1) % heroSlides.length);
