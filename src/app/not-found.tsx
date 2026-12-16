@@ -5,31 +5,29 @@ import { PageShell } from "@/components/PageShell";
 export default function NotFound() {
   return (
     <PageShell>
-      <section className="relative overflow-hidden bg-[#FAF9F5] py-20 sm:py-28">
+      <section className="relative overflow-hidden bg-[#FAF9F5] py-14 sm:py-20">
         <div
           aria-hidden="true"
           className="hero-dot-grid pointer-events-none absolute inset-0 opacity-40"
         />
 
         <div className="relative mx-auto max-w-2xl px-5 text-center sm:px-8">
-          <div className="mx-auto flex justify-center">
+          {/* Ilustración personalizada 404 con el gallito de Granja 2 Cuñados */}
+          <div className="mx-auto max-w-[440px]">
             <Image
-              src="/logo.svg"
-              alt="Granja 2 Cuñados"
-              width={168}
-              height={54}
-              className="h-12 w-auto"
+              src="/images/404-rooster.jpg"
+              alt="Error 404 · Gallo de Granja 2 Cuñados revisando el mapa de reparto"
+              width={906}
+              height={468}
+              priority
+              className="mx-auto h-auto w-full select-none mix-blend-multiply"
             />
           </div>
 
-          <p className="mt-8 text-sm font-semibold text-brand-green">
-            Error 404
-          </p>
-
-          <h1 className="mt-2 text-3xl font-bold leading-tight text-brand-plum sm:text-5xl">
-            No encontramos esta{" "}
+          <h1 className="mt-6 text-3xl font-bold leading-tight text-brand-plum sm:text-4xl">
+            Nos perdimos en el{" "}
             <span className="relative inline-block text-brand-green">
-              página
+              reparto
               <svg
                 viewBox="0 0 180 12"
                 fill="none"
@@ -46,10 +44,10 @@ export default function NotFound() {
             </span>
           </h1>
 
-          <p className="mx-auto mt-5 max-w-md text-[15px] leading-relaxed text-brand-plum/70">
-            Puede que el enlace haya cambiado o que la sección ya no exista.
-            Podés volver al inicio o explorar directamente nuestro catálogo
-            mayorista.
+          <p className="mx-auto mt-4 max-w-md text-[15px] leading-relaxed text-brand-plum/70">
+            No encontramos la página que buscabas. Puede que el enlace haya
+            cambiado o ya no exista, pero podés volver al inicio o ir directo a
+            nuestro catálogo mayorista.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">

@@ -56,49 +56,67 @@ export default function BlogPage() {
         />
 
         <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="max-w-2xl">
-            <div className="flex items-center gap-2.5">
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-7 rounded-full bg-brand-green"
-              />
-              <span className="text-sm font-semibold text-brand-green">
-                Blog de Granja 2 Cuñados
-              </span>
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+            <div className="max-w-2xl">
+              <div className="flex items-center gap-2.5">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-7 rounded-full bg-brand-green"
+                />
+                <span className="text-sm font-semibold text-brand-green">
+                  Blog de Granja 2 Cuñados
+                </span>
+              </div>
+
+              <h1 className="mt-3 text-3xl font-bold leading-[1.08] text-brand-plum sm:text-[44px]">
+                Cortes, hacienda y{" "}
+                <span className="relative inline-block text-brand-green">
+                  consejos
+                  <svg
+                    viewBox="0 0 180 12"
+                    fill="none"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -bottom-1.5 left-0 w-full"
+                  >
+                    <motion.path
+                      d="M3 8.5C48 2.5 132 2.5 177 8"
+                      stroke="#EDD43E"
+                      strokeWidth="4.4"
+                      strokeLinecap="round"
+                      initial={{ pathLength: 0 }}
+                      animate={{ pathLength: 1 }}
+                      transition={{
+                        duration: 0.75,
+                        delay: 0.15,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                    />
+                  </svg>
+                </span>{" "}
+                para tu negocio
+              </h1>
+
+              <p className="mt-3 text-[15px] leading-relaxed text-brand-plum/72 sm:text-base">
+                Guías prácticas para carnicerías, gastronomía y productores:
+                cortes tendencia, envasado al vacío y mercado ganadero.
+              </p>
             </div>
 
-            <h1 className="mt-3 text-3xl font-bold leading-[1.08] text-brand-plum sm:text-[44px]">
-              Cortes, hacienda y{" "}
-              <span className="relative inline-block text-brand-green">
-                consejos
-                <svg
-                  viewBox="0 0 180 12"
-                  fill="none"
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-1.5 left-0 w-full"
-                >
-                  <motion.path
-                    d="M3 8.5C48 2.5 132 2.5 177 8"
-                    stroke="#EDD43E"
-                    strokeWidth="4.4"
-                    strokeLinecap="round"
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{
-                      duration: 0.75,
-                      delay: 0.15,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                  />
-                </svg>
-              </span>{" "}
-              para tu negocio
-            </h1>
-
-            <p className="mt-3 text-[15px] leading-relaxed text-brand-plum/72 sm:text-base">
-              Guías prácticas para carnicerías, gastronomía y productores:
-              cortes tendencia, envasado al vacío y mercado ganadero.
-            </p>
+            <motion.div
+              initial={{ opacity: 0, y: 12, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="hidden shrink-0 md:block"
+            >
+              <Image
+                src="/images/blog-rooster.jpg"
+                alt="Gallo de Granja 2 Cuñados tomando mate y leyendo el blog"
+                width={210}
+                height={220}
+                priority
+                className="h-auto w-[170px] select-none mix-blend-multiply lg:w-[195px]"
+              />
+            </motion.div>
           </div>
 
           {/* Barra unificada: categorías a la izquierda + buscador compacto a la derecha */}
