@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { PageShell } from "@/components/PageShell";
 import { MiniBrandedTruckSvg } from "@/components/MiniBrandedTruckSvg";
@@ -11,6 +11,7 @@ import {
   FREE_SHIPPING_THRESHOLD,
   formatArs,
   productCategories,
+  type Product,
   type ProductCategory,
 } from "@/data/catalog";
 
@@ -24,8 +25,18 @@ export default function TiendaPage() {
   const [selectedCategory, setSelectedCategory] =
     useState<ProductCategory>("Todas");
   const [search, setSearch] = useState("");
+  const [activeProduct, setActiveProduct] = useState<Product | null>(null);
   const { items, totalItems, subtotal, addItem, updateQuantity, openCart } =
     useCart();
+
+  useEffect(() => {
+    if (!activeProduct) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveProduct(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeProduct]);
 
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = { Todas: catalogProducts.length };
@@ -324,8 +335,13 @@ export default function TiendaPage() {
                         : "border-brand-plum/14 hover:border-brand-green/40"
                     }`}
                   >
-                    {/* Imagen del producto */}
-                    <div className="relative aspect-[4/3] overflow-hidden bg-white">
+                    {/* Imagen del producto (abre vista rápida) */}
+                    <button
+                      type="button"
+                      onClick={() => setActiveProduct(product)}
+                      aria-label={`Ver detalle de ${product.name}`}
+                      className="relative aspect-[4/3] w-full cursor-pointer overflow-hidden bg-white text-left"
+                    >
                       <Image
                         src={product.image}
                         alt={product.name}
@@ -360,7 +376,11 @@ export default function TiendaPage() {
                       <span className="absolute bottom-3 left-3.5 inline-flex items-center rounded-full border border-brand-plum/10 bg-white/95 px-3 py-1 text-[11px] font-semibold text-brand-plum backdrop-blur-xs">
                         {product.category}
                       </span>
-                    </div>
+
+                      <span className="absolute bottom-3 right-3.5 inline-flex items-center rounded-full bg-brand-plum/80 px-3 py-1 text-[11px] font-semibold text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                        Ver detalle
+                      </span>
+                    </button>
 
                     {/* Cuerpo con estilo comanda/ticket */}
                     <div className="flex flex-1 flex-col justify-between p-5">
@@ -369,9 +389,15 @@ export default function TiendaPage() {
                           {product.unit}
                         </p>
                         <h2 className="mt-1 text-xl font-bold text-brand-plum">
-                          {product.name}
+                          <button
+                            type="button"
+                            onClick={() => setActiveProduct(product)}
+                            className="cursor-pointer text-left transition-colors hover:text-brand-green"
+                          >
+                            {product.name}
+                          </button>
                         </h2>
-                        <p className="mt-2 text-sm leading-relaxed text-brand-plum/75">
+                        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-brand-plum/75">
                           {product.description}
                         </p>
                       </div>
@@ -432,6 +458,156 @@ export default function TiendaPage() {
           )}
         </div>
       </section>
+
+      {/* Modal de vista rápida de producto */}
+      <AnimatePresence>
+        {activeProduct && (() => {
+          const modalQty = getQuantity(activeProduct.id);
+          const waHref = `https://wa.me/5491167039096?text=${encodeURIComponent(
+            `Hola Granja 2 Cuñados, quiero consultar disponibilidad y precio mayorista de ${activeProduct.name} (${activeProduct.unit}).`
+          )}`;
+          return (
+            <motion.div
+              key="product-quick-view"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setActiveProduct(null)}
+              className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-[2px]"
+            >
+              <motion.div
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="quick-view-title"
+                initial={{ opacity: 0, scale: 0.96, y: 12 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96, y: 12 }}
+                transition={{ type: "spring", stiffness: 320, damping: 28 }}
+                onClick={(e) => e.stopPropagation()}
+                className="relative grid w-full max-w-2xl overflow-hidden rounded-[28px] bg-white sm:grid-cols-2"
+              >
+                <button
+                  type="button"
+                  onClick={() => setActiveProduct(null)}
+                  aria-label="Cerrar vista rápida"
+                  className="absolute right-3.5 top-3.5 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/95 text-brand-plum transition-colors hover:bg-brand-green hover:text-white"
+                >
+                  <svg
+                    className="h-4 w-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
+                  </svg>
+                </button>
+
+                <div className="relative aspect-[4/3] bg-[#FAF9F5] sm:aspect-auto sm:min-h-[340px]">
+                  <Image
+                    src={activeProduct.image}
+                    alt={activeProduct.name}
+                    fill
+                    sizes="(max-width: 640px) 100vw, 340px"
+                    className="object-cover"
+                  />
+                  {activeProduct.badge && (
+                    <span
+                      className={`absolute left-3.5 top-3.5 rounded-full px-3 py-1 text-[11px] font-bold ${
+                        badgeToneClasses[activeProduct.badgeTone ?? "green"]
+                      }`}
+                    >
+                      {activeProduct.badge}
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex flex-col justify-between p-6">
+                  <div>
+                    <span className="inline-flex items-center rounded-full bg-[#FAF9F5] px-3 py-1 text-xs font-semibold text-brand-green">
+                      {activeProduct.category}
+                    </span>
+                    <h2
+                      id="quick-view-title"
+                      className="mt-3 text-2xl font-bold leading-snug text-brand-plum"
+                    >
+                      {activeProduct.name}
+                    </h2>
+                    <p className="mt-1 text-xs font-semibold text-brand-plum/60">
+                      Presentación: {activeProduct.unit}
+                    </p>
+                    <p className="mt-3.5 text-sm leading-relaxed text-brand-plum/80">
+                      {activeProduct.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 border-t border-dashed border-brand-plum/18 pt-4">
+                    <div className="flex items-end justify-between gap-3">
+                      <div>
+                        <p className="text-[11px] font-medium text-brand-plum/55">
+                          Precio mayorista
+                        </p>
+                        <p className="text-2xl font-bold text-brand-plum">
+                          {formatArs(activeProduct.price)}
+                        </p>
+                      </div>
+
+                      {modalQty === 0 ? (
+                        <button
+                          type="button"
+                          onClick={() => addItem(activeProduct, 1)}
+                          className="inline-flex h-10 cursor-pointer items-center justify-center rounded-full bg-brand-green px-5 text-sm font-semibold text-white transition-colors hover:bg-[#05732E]"
+                        >
+                          Agregar al pedido
+                        </button>
+                      ) : (
+                        <div className="inline-flex h-10 items-center rounded-full border-2 border-brand-green bg-white px-1">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              updateQuantity(activeProduct.id, modalQty - 1)
+                            }
+                            aria-label={`Quitar uno de ${activeProduct.name}`}
+                            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-base font-bold text-brand-plum transition-colors hover:bg-surface-soft hover:text-brand-red"
+                          >
+                            −
+                          </button>
+                          <span className="min-w-[28px] text-center text-sm font-bold text-brand-green">
+                            {modalQty}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              updateQuantity(activeProduct.id, modalQty + 1)
+                            }
+                            aria-label={`Sumar uno de ${activeProduct.name}`}
+                            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-base font-bold text-brand-plum transition-colors hover:bg-surface-soft hover:text-brand-green"
+                          >
+                            +
+                          </button>
+                        </div>
+                      )}
+                    </div>
+
+                    <a
+                      href={waHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full border border-brand-plum/15 bg-[#FAF9F5] px-4 py-2.5 text-xs font-semibold text-brand-plum transition-colors hover:border-brand-green hover:text-brand-green"
+                    >
+                      Consultar stock de este corte por WhatsApp →
+                    </a>
+                  </div>
+                </div>
+              </motion.div>
+            </motion.div>
+          );
+        })()}
+      </AnimatePresence>
 
       {/* Barra flotante inferior sincronizada con el mostrador del carrito */}
       <AnimatePresence>

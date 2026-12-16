@@ -25,8 +25,31 @@ export function CatalogCarouselSection() {
   const { items, addItem, updateQuantity } = useCart();
 
   const filteredProducts = useMemo(() => {
-    if (selectedCategory === "Todas") return catalogProducts;
-    return catalogProducts.filter((p) => p.category === selectedCategory);
+    if (selectedCategory !== "Todas") {
+      return catalogProducts.filter((p) => p.category === selectedCategory);
+    }
+    // Selección equilibrada de 12 productos representando todas las categorías
+    const featured: typeof catalogProducts = [];
+    const seen = new Set<string>();
+    const categoriesOrder = productCategories.filter((c) => c !== "Todas");
+
+    for (const cat of categoriesOrder) {
+      const catItems = catalogProducts.filter((p) => p.category === cat);
+      for (const item of catItems.slice(0, 2)) {
+        if (!seen.has(item.id) && featured.length < 12) {
+          featured.push(item);
+          seen.add(item.id);
+        }
+      }
+    }
+    for (const item of catalogProducts) {
+      if (featured.length >= 12) break;
+      if (!seen.has(item.id)) {
+        featured.push(item);
+        seen.add(item.id);
+      }
+    }
+    return featured;
   }, [selectedCategory]);
 
   function getQuantity(productId: string) {
@@ -168,10 +191,11 @@ export function CatalogCarouselSection() {
         </div>
 
         {/* Pista del carrusel horizontal con scroll snap suave */}
-        <div
-          ref={trackRef}
-          className="mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
+        <div className="relative mt-8">
+          <div
+            ref={trackRef}
+            className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
           {filteredProducts.map((product) => {
             const qty = getQuantity(product.id);
             return (
@@ -275,6 +299,39 @@ export function CatalogCarouselSection() {
               </article>
             );
           })}
+
+            {/* Tarjeta final de cierre hacia el catálogo completo */}
+            <Link
+              href="/tienda"
+              className="group flex w-[260px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[24px] bg-brand-green p-6 text-white transition-colors hover:bg-[#05732E] sm:w-[280px]"
+            >
+              <div>
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-lg font-bold text-white transition-transform duration-300 group-hover:translate-x-1">
+                  →
+                </span>
+                <p className="mt-5 text-xs font-semibold text-brand-yellow">
+                  Catálogo mayorista completo
+                </p>
+                <h3 className="mt-1.5 text-2xl font-bold leading-snug">
+                  Ver los {catalogProducts.length} productos disponibles
+                </h3>
+                <p className="mt-2.5 text-xs leading-relaxed text-white/80">
+                  Filtrá por categoría, buscá por corte y armá tu pedido con
+                  envío sin cargo desde $150.000.
+                </p>
+              </div>
+
+              <span className="mt-6 inline-flex h-10 w-fit items-center justify-center gap-1.5 rounded-full bg-white px-5 text-xs font-bold text-brand-green transition-transform duration-200 group-hover:scale-[1.02]">
+                <span>Ir al catálogo</span>
+                <span aria-hidden="true">→</span>
+              </span>
+            </Link>
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 hidden w-12 bg-gradient-to-l from-white to-transparent lg:block"
+          />
         </div>
       </div>
     </section>
