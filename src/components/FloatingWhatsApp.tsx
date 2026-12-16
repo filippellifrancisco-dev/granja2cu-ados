@@ -9,14 +9,14 @@ export function FloatingWhatsApp() {
   const pathname = usePathname();
   const { isOpen, totalItems } = useCart();
 
-  // Oculto en el panel /admin y mientras el carrito está abierto
-  if (pathname.startsWith("/admin") || isOpen) return null;
-
-  // En /tienda cuando aparece la barra flotante inferior del carrito, lo subimos un poco en móvil para que no se pise
-  const bottomClass =
-    pathname === "/tienda" && totalItems > 0
-      ? "bottom-24 sm:bottom-6"
-      : "bottom-5 sm:bottom-6";
+  // Oculto en /admin, cuando el carrito está abierto o cuando en /tienda está activa la barra flotante de pedido
+  if (
+    pathname.startsWith("/admin") ||
+    isOpen ||
+    (pathname === "/tienda" && totalItems > 0)
+  ) {
+    return null;
+  }
 
   return (
     <motion.a
@@ -29,7 +29,7 @@ export function FloatingWhatsApp() {
       whileHover={{ scale: 1.06 }}
       whileTap={{ scale: 0.94 }}
       transition={{ type: "spring", stiffness: 320, damping: 22 }}
-      className={`fixed right-5 z-40 inline-flex h-13 w-13 items-center justify-center rounded-full border-2 border-white bg-brand-green text-white transition-colors hover:bg-[#05732E] sm:right-6 ${bottomClass}`}
+      className="fixed bottom-5 right-5 z-40 inline-flex h-13 w-13 items-center justify-center rounded-full border-2 border-white bg-brand-green text-white shadow-[0_10px_24px_rgba(7,141,57,0.28)] transition-colors hover:bg-[#05732E] sm:bottom-6 sm:right-6"
     >
       <svg
         className="h-6 w-6"

@@ -207,7 +207,7 @@ export function Hero() {
   return (
     <section id="inicio" className="relative flex flex-col overflow-hidden">
       {/* Escenario cinematográfico a altura exacta de la pantalla (100svh) */}
-      <div className="relative flex h-[100svh] min-h-[640px] w-full flex-col justify-between overflow-hidden bg-[#045322] pt-32 sm:pt-36">
+      <div className="relative flex h-[100svh] min-h-[640px] w-full flex-col justify-between overflow-hidden bg-[#0B120E] pt-32 sm:pt-36">
         {/* Los 4 videos permanecen montados y precargados para cambiar de slide sin ningún corte */}
         <div
           aria-hidden="true"
