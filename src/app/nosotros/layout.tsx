@@ -1,22 +1,15 @@
-import type { Metadata } from "next";
 import { JsonLd } from "@/components/SeoJsonLd";
+import { buildPageMetadata, SITE_URL } from "@/lib/seo";
 
-const SITE_URL = "https://granja2cunados.com.ar";
-
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: "Nosotros · 56 años abasteciendo la mesa argentina desde 1970",
   description:
     "Conocé la historia de Granja 2 Cuñados: más de medio siglo acompañando a carnicerías, supermercados y gastronomía con carnes frescas, cámara propia y logística refrigerada.",
-  alternates: {
-    canonical: "/nosotros",
-  },
-  openGraph: {
-    title: "Nosotros · 56 años de trayectoria · Granja 2 Cuñados",
-    description:
-      "Desde 1970 uniendo campo, frigorífico propio y logística refrigerada para abastecer a comercios de todo Buenos Aires.",
-    url: `${SITE_URL}/nosotros`,
-  },
-};
+  path: "/nosotros",
+  ogTitle: "Nosotros · 56 años de trayectoria · Granja 2 Cuñados",
+  ogDescription:
+    "Desde 1970 uniendo campo, frigorífico propio y logística refrigerada para abastecer a comercios de todo Buenos Aires.",
+});
 
 export default function NosotrosLayout({
   children,

@@ -1,22 +1,15 @@
-import type { Metadata } from "next";
 import { JsonLd } from "@/components/SeoJsonLd";
+import { buildPageMetadata, SITE_URL } from "@/lib/seo";
 
-const SITE_URL = "https://granja2cunados.com.ar";
-
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: "Compra de hacienda · Productores ganaderos · Frigorífico de Chivilcoy",
   description:
     "¿Sos productor ganadero? Sumate a la cadena de valor de Granja 2 Cuñados: compra directa de hacienda en campo, trazabilidad, pago ágil y base operativa en Chivilcoy.",
-  alternates: {
-    canonical: "/productores",
-  },
-  openGraph: {
-    title: "Compra de hacienda · Productores · Granja 2 Cuñados",
-    description:
-      "Cerramos el círculo productivo junto a productores ganaderos de Buenos Aires con base operativa en el Frigorífico de Chivilcoy.",
-    url: `${SITE_URL}/productores`,
-  },
-};
+  path: "/productores",
+  ogTitle: "Compra de hacienda · Productores · Granja 2 Cuñados",
+  ogDescription:
+    "Cerramos el círculo productivo junto a productores ganaderos de Buenos Aires con base operativa en el Frigorífico de Chivilcoy.",
+});
 
 export default function ProductoresLayout({
   children,

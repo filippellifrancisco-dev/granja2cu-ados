@@ -5,6 +5,7 @@ import { CartDrawer } from "@/components/CartDrawer";
 import { Preloader } from "@/components/Preloader";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { GlobalSeoJsonLd } from "@/components/SeoJsonLd";
+import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const sfProRounded = localFont({
@@ -35,7 +36,7 @@ const sfProRounded = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://granja2cunados.com.ar"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Granja 2 Cuñados · Distribuidores mayoristas de carnes desde 1970",
     template: "%s · Granja 2 Cuñados",
@@ -74,26 +75,19 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "es_AR",
-    url: "https://granja2cunados.com.ar",
+    url: SITE_URL,
     siteName: "Granja 2 Cuñados",
     title: "Granja 2 Cuñados · Distribuidores mayoristas desde 1970",
     description:
       "Abastecimiento mayorista de carnes frescas, media res, troceo, envasados al vacío, cerdo, pollo, embutidos y congelados con logística refrigerada propia.",
-    images: [
-      {
-        url: "/images/nosotros-mesa-argentina.jpg",
-        width: 1200,
-        height: 675,
-        alt: "Granja 2 Cuñados · 56 años siendo parte de la mesa argentina",
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Granja 2 Cuñados · Distribuidores mayoristas desde 1970",
     description:
       "Productos frescos, calidad constante y logística refrigerada propia para carnicerías, supermercados y gastronomía.",
-    images: ["/images/nosotros-mesa-argentina.jpg"],
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 

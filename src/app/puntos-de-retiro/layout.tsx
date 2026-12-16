@@ -1,23 +1,16 @@
-import type { Metadata } from "next";
 import { JsonLd } from "@/components/SeoJsonLd";
 import { siteContent } from "@/data/site-content";
+import { buildPageMetadata, SITE_URL } from "@/lib/seo";
 
-const SITE_URL = "https://granja2cunados.com.ar";
-
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: "Puntos de retiro · 5 sucursales en Zona Oeste",
   description:
     "Retirá tu pedido mayorista en cualquiera de nuestras 5 sucursales en Moreno, Merlo, Ituzaingó y San Miguel con carga ágil en mostrador y cadena de frío.",
-  alternates: {
-    canonical: "/puntos-de-retiro",
-  },
-  openGraph: {
-    title: "Puntos de retiro · 5 sucursales · Granja 2 Cuñados",
-    description:
-      "Ubicaciones, horarios y contacto directo de nuestras 5 sucursales en Zona Oeste para retiro mayorista.",
-    url: `${SITE_URL}/puntos-de-retiro`,
-  },
-};
+  path: "/puntos-de-retiro",
+  ogTitle: "Puntos de retiro · 5 sucursales · Granja 2 Cuñados",
+  ogDescription:
+    "Ubicaciones, horarios y contacto directo de nuestras 5 sucursales en Zona Oeste para retiro mayorista.",
+});
 
 export default function PuntosDeRetiroLayout({
   children,

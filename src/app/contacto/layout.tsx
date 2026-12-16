@@ -1,22 +1,15 @@
-import type { Metadata } from "next";
 import { JsonLd } from "@/components/SeoJsonLd";
+import { buildPageMetadata, SITE_URL } from "@/lib/seo";
 
-const SITE_URL = "https://granja2cunados.com.ar";
-
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: "Contacto mayorista y preguntas frecuentes",
   description:
     "Comunicate con nuestro equipo comercial mayorista por WhatsApp, teléfono o correo. Consultá mínimos de compra, envíos sin cargo, facturación A y B y puntos de retiro.",
-  alternates: {
-    canonical: "/contacto",
-  },
-  openGraph: {
-    title: "Contacto mayorista · Granja 2 Cuñados",
-    description:
-      "Atención directa para carnicerías, supermercados, gastronomía y distribuidores. Lunes a sábados de 6:00 a 15:00 hs.",
-    url: `${SITE_URL}/contacto`,
-  },
-};
+  path: "/contacto",
+  ogTitle: "Contacto mayorista · Granja 2 Cuñados",
+  ogDescription:
+    "Atención directa para carnicerías, supermercados, gastronomía y distribuidores. Lunes a sábados de 6:00 a 15:00 hs.",
+});
 
 const faqJsonLd = {
   "@context": "https://schema.org",

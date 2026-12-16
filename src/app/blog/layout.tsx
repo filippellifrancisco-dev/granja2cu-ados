@@ -1,22 +1,15 @@
-import type { Metadata } from "next";
 import { JsonLd } from "@/components/SeoJsonLd";
+import { buildPageMetadata, SITE_URL } from "@/lib/seo";
 
-const SITE_URL = "https://granja2cunados.com.ar";
-
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: "Blog · Cortes de carne, recetas y gestión de carnicerías",
   description:
     "Artículos sobre cortes vacunos, envasado al vacío, tendencias de mostrador, rentabilidad en carnicerías y gastronomía escritos por el equipo de Granja 2 Cuñados.",
-  alternates: {
-    canonical: "/blog",
-  },
-  openGraph: {
-    title: "Blog carnicero y mayorista · Granja 2 Cuñados",
-    description:
-      "Guías de cortes, rendimiento en mostrador, cadena de frío y novedades del sector cárnico.",
-    url: `${SITE_URL}/blog`,
-  },
-};
+  path: "/blog",
+  ogTitle: "Blog carnicero y mayorista · Granja 2 Cuñados",
+  ogDescription:
+    "Guías de cortes, rendimiento en mostrador, cadena de frío y novedades del sector cárnico.",
+});
 
 export default function BlogLayout({
   children,

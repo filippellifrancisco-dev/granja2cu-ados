@@ -1,23 +1,16 @@
-import type { Metadata } from "next";
 import { JsonLd } from "@/components/SeoJsonLd";
 import { catalogProducts } from "@/data/catalog";
+import { buildPageMetadata, SITE_URL } from "@/lib/seo";
 
-const SITE_URL = "https://granja2cunados.com.ar";
-
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: "Catálogo mayorista de carnes frescas, cerdo, pollo y congelados",
   description:
     "Explorá nuestros 42 cortes mayoristas: media res, troceo vacuno, envasados al vacío, pollo, cerdo, embutidos y congelados. Envío sin cargo desde $150.000.",
-  alternates: {
-    canonical: "/tienda",
-  },
-  openGraph: {
-    title: "Catálogo mayorista · Granja 2 Cuñados",
-    description:
-      "42 cortes mayoristas de carne vacuna, cerdo, pollo, embutidos y congelados con entrega refrigerada en Buenos Aires.",
-    url: `${SITE_URL}/tienda`,
-  },
-};
+  path: "/tienda",
+  ogTitle: "Catálogo mayorista · Granja 2 Cuñados",
+  ogDescription:
+    "42 cortes mayoristas de carne vacuna, cerdo, pollo, embutidos y congelados con entrega refrigerada en Buenos Aires.",
+});
 
 export default function TiendaLayout({
   children,

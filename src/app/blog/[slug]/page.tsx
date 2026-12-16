@@ -10,8 +10,7 @@ import {
   getBlogPostBySlug,
 } from "@/data/blog";
 import { siteContent } from "@/data/site-content";
-
-const SITE_URL = "https://granja2cunados.com.ar";
+import { SITE_URL } from "@/lib/seo";
 
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
