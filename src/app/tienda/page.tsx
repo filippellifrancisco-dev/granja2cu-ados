@@ -460,7 +460,7 @@ export default function TiendaPage() {
       <AnimatePresence>
         {activeProduct && (() => {
           const modalQty = getQuantity(activeProduct.id);
-          const waHref = `https://wa.me/5491167039096?text=${encodeURIComponent(
+          const waHref = `https://wa.me/541162361106?text=${encodeURIComponent(
             `Hola Granja 2 Cuñados, quiero consultar disponibilidad y precio mayorista de ${activeProduct.name} (${activeProduct.unit}).`
           )}`;
           return (

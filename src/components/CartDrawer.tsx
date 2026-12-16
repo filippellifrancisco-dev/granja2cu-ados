@@ -23,6 +23,7 @@ export function CartDrawer() {
   } = useCart();
 
   const [deliveryMode, setDeliveryMode] = useState<DeliveryMode>("envio");
+  const [businessInfo, setBusinessInfo] = useState("");
 
   useEffect(() => {
     if (!isOpen) return;
@@ -44,8 +45,10 @@ export function CartDrawer() {
   const hasFreeShipping = subtotal >= FREE_SHIPPING_THRESHOLD;
 
   const whatsappCheckoutUrl = (() => {
+    const trimmedBusiness = businessInfo.trim();
     const lines = [
       "Hola Granja 2 Cuñados, quiero realizar este pedido mayorista:",
+      ...(trimmedBusiness ? ["", `Comercio / zona: ${trimmedBusiness}`] : []),
       "",
       ...items.map(
         (item) =>
@@ -404,7 +407,22 @@ export function CartDrawer() {
                     </button>
                   </div>
 
-                  <div className="mt-4 flex items-baseline justify-between">
+                  {/* Identificación rápida opcional del comercio */}
+                  <div className="mt-3">
+                    <label htmlFor="cart-business-info" className="sr-only">
+                      Nombre de tu comercio y localidad (opcional)
+                    </label>
+                    <input
+                      id="cart-business-info"
+                      type="text"
+                      value={businessInfo}
+                      onChange={(e) => setBusinessInfo(e.target.value)}
+                      placeholder="Tu comercio y localidad (opcional)"
+                      className="h-9 w-full rounded-full border border-brand-plum/12 bg-[#FAF9F5] px-4 text-xs text-brand-plum placeholder:text-brand-plum/45 focus:border-brand-green focus:bg-white focus:outline-none"
+                    />
+                  </div>
+
+                  <div className="mt-3.5 flex items-baseline justify-between">
                     <span className="text-sm font-medium text-brand-plum/70">
                       Total estimado
                     </span>

@@ -3,7 +3,36 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+
+const ADMIN_AUTH_KEY = "granja2_admin_demo_auth";
+const adminAuthListeners = new Set<() => void>();
+
+function subscribeAdminAuth(listener: () => void) {
+  adminAuthListeners.add(listener);
+  return () => {
+    adminAuthListeners.delete(listener);
+  };
+}
+
+function getAdminAuthSnapshot() {
+  if (typeof window === "undefined") return false;
+  return window.sessionStorage.getItem(ADMIN_AUTH_KEY) === "1";
+}
+
+function getAdminAuthServerSnapshot() {
+  return false;
+}
+
+function setAdminAuthSession(value: boolean) {
+  if (typeof window === "undefined") return;
+  if (value) {
+    window.sessionStorage.setItem(ADMIN_AUTH_KEY, "1");
+  } else {
+    window.sessionStorage.removeItem(ADMIN_AUTH_KEY);
+  }
+  adminAuthListeners.forEach((l) => l());
+}
 
 interface NavItem {
   label: string;
@@ -47,6 +76,13 @@ const flatNav = navGroups.flatMap((g) => g.items);
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [email, setEmail] = useState("administracion@granja2cunados.com.ar");
+  const [password, setPassword] = useState("");
+  const isAuthenticated = useSyncExternalStore(
+    subscribeAdminAuth,
+    getAdminAuthSnapshot,
+    getAdminAuthServerSnapshot
+  );
 
   const currentNav =
     flatNav.find((n) =>
@@ -54,6 +90,151 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         ? pathname === "/admin"
         : pathname.startsWith(n.href)
     ) ?? flatNav[0];
+
+  function handleDemoLogin(e: React.FormEvent) {
+    e.preventDefault();
+    setAdminAuthSession(true);
+  }
+
+  function handleLogout() {
+    setSidebarOpen(false);
+    setPassword("");
+    setAdminAuthSession(false);
+  }
+
+  if (!isAuthenticated) {
+    return (
+      <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#FAF9F5] px-4 py-10 text-brand-plum">
+        <div
+          aria-hidden="true"
+          className="hero-dot-grid pointer-events-none absolute inset-0 opacity-45"
+        />
+
+        <div className="relative grid w-full max-w-4xl overflow-hidden rounded-[28px] border border-brand-plum/10 bg-white shadow-[0_24px_70px_rgba(12,24,18,0.10)] md:grid-cols-12">
+          {/* Columna izquierda de marca */}
+          <div className="relative flex flex-col justify-between bg-brand-green p-8 text-white md:col-span-5 md:p-9">
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 grid h-1.5 grid-cols-3"
+            >
+              <span className="bg-brand-green" />
+              <span className="bg-brand-yellow" />
+              <span className="bg-brand-red" />
+            </div>
+
+            <div>
+              <div className="flex justify-start">
+                <Image
+                  src="/logo-white.svg"
+                  alt="Granja 2 Cuñados"
+                  width={196}
+                  height={48}
+                  className="h-11 w-auto select-none"
+                />
+              </div>
+
+              <h1 className="mt-8 text-2xl font-bold leading-snug">
+                Panel de gestión mayorista
+              </h1>
+              <p className="mt-2.5 text-sm leading-relaxed text-white/80">
+                Centralizá pedidos, clientes, cámaras frigoríficas, flota
+                refrigerada, facturación y hacienda en un solo lugar.
+              </p>
+
+              <ul className="mt-7 space-y-3 text-xs font-medium text-white/90">
+                <li className="flex items-center gap-2.5">
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-brand-yellow" />
+                  <span>Pedidos mayoristas y cuenta corriente por cliente</span>
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-brand-yellow" />
+                  <span>Seguimiento de flota refrigerada y rutas de reparto</span>
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-brand-yellow" />
+                  <span>Facturación, reportes y gestión de hacienda</span>
+                </li>
+              </ul>
+            </div>
+
+            <p className="mt-8 text-xs text-white/65">
+              Centro operativo Moreno · Acceso de demostración
+            </p>
+          </div>
+
+          {/* Columna derecha: formulario de acceso demo */}
+          <div className="flex flex-col justify-center p-8 md:col-span-7 md:p-11">
+            <div>
+              <p className="text-xs font-semibold text-brand-green">
+                Acceso al sistema
+              </p>
+              <h2 className="mt-1.5 text-2xl font-bold text-brand-plum sm:text-3xl">
+                Iniciar sesión
+              </h2>
+              <p className="mt-2 text-sm text-brand-plum/65">
+                Entorno de muestra: podés ingresar con cualquier clave o
+                haciendo clic directo en el botón.
+              </p>
+            </div>
+
+            <form onSubmit={handleDemoLogin} className="mt-7 space-y-4">
+              <div>
+                <label
+                  htmlFor="admin-login-email"
+                  className="block text-xs font-semibold text-brand-plum/80"
+                >
+                  Correo electrónico
+                </label>
+                <input
+                  id="admin-login-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="usuario@granja2cunados.com.ar"
+                  className="mt-1.5 h-11 w-full rounded-full border border-brand-plum/15 bg-[#FAF9F5] px-4 text-sm text-brand-plum placeholder:text-brand-plum/40 focus:border-brand-green focus:bg-white focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="admin-login-password"
+                  className="block text-xs font-semibold text-brand-plum/80"
+                >
+                  Contraseña
+                </label>
+                <input
+                  id="admin-login-password"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Cualquier clave o dejalo vacío"
+                  className="mt-1.5 h-11 w-full rounded-full border border-brand-plum/15 bg-[#FAF9F5] px-4 text-sm text-brand-plum placeholder:text-brand-plum/40 focus:border-brand-green focus:bg-white focus:outline-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="mt-2 inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-brand-green px-6 text-sm font-semibold text-white transition-colors hover:bg-[#05732E]"
+              >
+                <span>Ingresar al panel</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </form>
+
+            <div className="mt-6 flex items-center justify-between border-t border-brand-plum/10 pt-5 text-xs">
+              <Link
+                href="/"
+                className="font-semibold text-brand-plum/65 transition-colors hover:text-brand-green"
+              >
+                ← Volver al sitio web
+              </Link>
+              <span className="text-brand-plum/45">Granja 2 Cuñados · 1970</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-h-screen bg-[#FAF9F5] text-brand-plum">
@@ -160,7 +341,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           ))}
         </nav>
 
-        <div className="border-t border-white/12 p-4">
+        <div className="space-y-2 border-t border-white/12 p-4">
           <Link
             href="/"
             className="flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/8 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:border-brand-yellow hover:bg-brand-yellow hover:text-brand-plum"
@@ -168,6 +349,13 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             <span aria-hidden="true">←</span>
             <span>Volver al sitio web</span>
           </Link>
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="flex w-full cursor-pointer items-center justify-center rounded-full px-4 py-2 text-xs font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white"
+          >
+            Cerrar sesión
+          </button>
         </div>
       </aside>
 
