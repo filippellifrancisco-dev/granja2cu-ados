@@ -3,12 +3,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/PageShell";
+import { JsonLd } from "@/components/SeoJsonLd";
 import {
   blogPosts,
   formatBlogDate,
   getBlogPostBySlug,
 } from "@/data/blog";
 import { siteContent } from "@/data/site-content";
+
+const SITE_URL = "https://granja2cunados.com.ar";
 
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
@@ -22,11 +25,36 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = getBlogPostBySlug(slug);
   if (!post) {
-    return { title: "Artículo no encontrado · Granja 2 Cuñados" };
+    return { title: "Artículo no encontrado" };
   }
+  const url = `${SITE_URL}/blog/${post.slug}`;
   return {
-    title: `${post.title} · Blog Granja 2 Cuñados`,
+    title: post.title,
     description: post.excerpt,
+    alternates: {
+      canonical: `/blog/${post.slug}`,
+    },
+    openGraph: {
+      type: "article",
+      locale: "es_AR",
+      url,
+      title: post.title,
+      description: post.excerpt,
+      publishedTime: post.publishedAt,
+      authors: ["Granja 2 Cuñados"],
+      images: [
+        {
+          url: post.image,
+          alt: post.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      images: [post.image],
+    },
   };
 }
 
@@ -53,8 +81,58 @@ export default async function BlogPostPage({
     )
     .slice(0, 3);
 
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    image: `${SITE_URL}${post.image}`,
+    datePublished: post.publishedAt,
+    dateModified: post.publishedAt,
+    inLanguage: "es-AR",
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/blog/${post.slug}`,
+    },
+    author: {
+      "@type": "Organization",
+      name: "Granja 2 Cuñados",
+      url: SITE_URL,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Granja 2 Cuñados",
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/logo.svg`,
+      },
+    },
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Inicio", item: SITE_URL },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Blog",
+        item: `${SITE_URL}/blog`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: post.title,
+        item: `${SITE_URL}/blog/${post.slug}`,
+      },
+    ],
+  };
+
   return (
     <PageShell>
+      <JsonLd data={articleJsonLd} />
+      <JsonLd data={breadcrumbJsonLd} />
       {/* Cabecera del artículo */}
       <article className="bg-white">
         <header className="relative overflow-hidden border-b border-brand-plum/8 bg-[#FAF9F5] pb-12 pt-6 sm:pb-16 sm:pt-10">

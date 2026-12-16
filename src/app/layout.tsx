@@ -4,6 +4,7 @@ import { CartProvider } from "@/context/CartContext";
 import { CartDrawer } from "@/components/CartDrawer";
 import { Preloader } from "@/components/Preloader";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
+import { GlobalSeoJsonLd } from "@/components/SeoJsonLd";
 import "./globals.css";
 
 const sfProRounded = localFont({
@@ -36,11 +37,40 @@ const sfProRounded = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://granja2cunados.com.ar"),
   title: {
-    default: "Granja 2 Cuñados · Distribuidores mayoristas",
+    default: "Granja 2 Cuñados · Distribuidores mayoristas de carnes desde 1970",
     template: "%s · Granja 2 Cuñados",
   },
   description:
-    "Hace más de 50 años acompañamos a carnicerías, supermercados y gastronomía con productos frescos, calidad constante y abastecimiento mayorista.",
+    "Hace más de 50 años acompañamos a carnicerías, supermercados y gastronomía con carnes frescas, media res, troceo, envasados al vacío, pollo, cerdo, embutidos y congelados.",
+  keywords: [
+    "distribuidora de carne mayorista",
+    "venta mayorista de carne Buenos Aires",
+    "media res por mayor",
+    "carne envasada al vacío mayorista",
+    "abastecimiento carnicerías",
+    "frigorífico mayorista Zona Oeste",
+    "Granja 2 Cuñados",
+    "cerdo por mayor",
+    "pollo por mayor",
+    "compra de hacienda Chivilcoy",
+  ],
+  authors: [{ name: "Granja 2 Cuñados" }],
+  creator: "Granja 2 Cuñados",
+  publisher: "Granja 2 Cuñados",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
     type: "website",
     locale: "es_AR",
@@ -74,6 +104,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${sfProRounded.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
+        <GlobalSeoJsonLd />
         <CartProvider>
           <Preloader />
           {children}
