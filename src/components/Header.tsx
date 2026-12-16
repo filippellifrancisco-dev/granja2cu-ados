@@ -71,7 +71,7 @@ export function Header() {
           className={`relative mx-auto grid h-16 max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-b-2xl rounded-t-none border-x border-b border-t-0 px-4 transition-all duration-300 sm:px-6 ${
             isTransparent
               ? "border-transparent bg-transparent shadow-none backdrop-blur-none"
-              : "border-brand-plum/15 bg-white/95 shadow-[0_6px_20px_rgba(68,62,98,0.06)] backdrop-blur-md"
+              : "border-brand-plum/15 bg-white/95 shadow-[0_6px_20px_rgba(27,33,30,0.06)] backdrop-blur-md"
           }`}
         >
           {/* Izquierda: navegación desktop / botón menú móvil */}
@@ -202,7 +202,7 @@ export function Header() {
                   <Link
                     href="/"
                     aria-label="Granja 2 Cuñados - Ir al inicio"
-                    className="flex h-[84px] w-[84px] items-center justify-center rounded-full border-[3px] border-brand-green bg-white p-2 shadow-[0_10px_24px_rgba(68,62,98,0.14)] focus:outline-none sm:h-[98px] sm:w-[98px] sm:p-2.5"
+                    className="flex h-[84px] w-[84px] items-center justify-center rounded-full border-[3px] border-brand-green bg-white p-2 shadow-[0_10px_24px_rgba(27,33,30,0.14)] focus:outline-none sm:h-[98px] sm:w-[98px] sm:p-2.5"
                   >
                     <motion.div
                       whileHover={{ scale: 1.06, rotate: -3 }}
@@ -404,7 +404,7 @@ export function Header() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.98 }}
               transition={{ type: "spring", stiffness: 320, damping: 26 }}
-              className="mx-auto mt-10 max-w-6xl overflow-hidden rounded-2xl border border-brand-plum/15 bg-white/98 p-4 shadow-[0_12px_28px_rgba(68,62,98,0.08)] backdrop-blur-md lg:hidden"
+              className="mx-auto mt-10 max-w-6xl overflow-hidden rounded-2xl border border-brand-plum/15 bg-white/98 p-4 shadow-[0_12px_28px_rgba(27,33,30,0.08)] backdrop-blur-md lg:hidden"
             >
               <nav
                 aria-label="Navegación móvil"

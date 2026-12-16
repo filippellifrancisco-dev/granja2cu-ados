@@ -72,11 +72,18 @@ export default function NosotrosPage() {
                   aria-hidden="true"
                   className="pointer-events-none absolute -bottom-1.5 left-0 w-full"
                 >
-                  <path
+                  <motion.path
                     d="M3 8.5C70 2.5 186 2.5 257 8"
                     stroke="#EDD43E"
                     strokeWidth="4.6"
                     strokeLinecap="round"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{
+                      duration: 0.75,
+                      delay: 0.15,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                   />
                 </svg>
               </span>
@@ -251,11 +258,19 @@ export default function NosotrosPage() {
                   aria-hidden="true"
                   className="pointer-events-none absolute -bottom-1.5 left-0 w-full"
                 >
-                  <path
+                  <motion.path
                     d="M3 8.5C38 2.5 102 2.5 137 8"
                     stroke="#EDD43E"
                     strokeWidth="4.2"
                     strokeLinecap="round"
+                    initial={{ pathLength: 0 }}
+                    whileInView={{ pathLength: 1 }}
+                    viewport={{ once: true, amount: 0.5 }}
+                    transition={{
+                      duration: 0.75,
+                      delay: 0.15,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                   />
                 </svg>
               </span>
@@ -336,11 +351,19 @@ export default function NosotrosPage() {
                     aria-hidden="true"
                     className="pointer-events-none absolute -bottom-1.5 left-0 w-full"
                   >
-                    <path
+                    <motion.path
                       d="M3 8.5C54 2.5 146 2.5 197 8"
                       stroke="#EDD43E"
                       strokeWidth="4.2"
                       strokeLinecap="round"
+                      initial={{ pathLength: 0 }}
+                      whileInView={{ pathLength: 1 }}
+                      viewport={{ once: true, amount: 0.5 }}
+                      transition={{
+                        duration: 0.75,
+                        delay: 0.15,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
                     />
                   </svg>
                 </span>

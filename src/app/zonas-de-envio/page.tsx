@@ -91,11 +91,18 @@ export default function ZonasDeEnvioPage() {
                   aria-hidden="true"
                   className="pointer-events-none absolute -bottom-1.5 left-0 w-full"
                 >
-                  <path
+                  <motion.path
                     d="M3 8.5C60 2.5 156 2.5 217 8"
                     stroke="#EDD43E"
                     strokeWidth="4.6"
                     strokeLinecap="round"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{
+                      duration: 0.75,
+                      delay: 0.15,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                   />
                 </svg>
               </span>
@@ -261,7 +268,7 @@ export default function ZonasDeEnvioPage() {
               </a>
               <Link
                 href="/puntos-de-retiro"
-                className="inline-flex h-12 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/8 px-6 text-sm font-semibold text-white transition-colors hover:border-brand-green hover:bg-brand-green"
+                className="inline-flex h-12 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/8 px-6 text-sm font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/18"
               >
                 Ver puntos de retiro
               </Link>

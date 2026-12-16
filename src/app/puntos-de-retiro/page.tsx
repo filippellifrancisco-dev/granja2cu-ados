@@ -51,11 +51,18 @@ export default function PuntosDeRetiroPage() {
                     aria-hidden="true"
                     className="pointer-events-none absolute -bottom-1.5 left-0 w-full"
                   >
-                    <path
+                    <motion.path
                       d="M3 8.5C35 2.5 95 2.5 127 8"
                       stroke="#EDD43E"
                       strokeWidth="4.4"
                       strokeLinecap="round"
+                      initial={{ pathLength: 0 }}
+                      animate={{ pathLength: 1 }}
+                      transition={{
+                        duration: 0.75,
+                        delay: 0.15,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
                     />
                   </svg>
                 </span>

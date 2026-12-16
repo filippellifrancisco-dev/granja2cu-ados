@@ -72,8 +72,14 @@ export function InstagramSection() {
       className="bg-white py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        {/* Encabezado */}
-        <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+        {/* Encabezado con entrada suave y subrayado animado */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"
+        >
           <div>
             <a
               href={siteContent.contact.socials.instagram}
@@ -111,11 +117,19 @@ export function InstagramSection() {
                   aria-hidden="true"
                   className="pointer-events-none absolute -bottom-1.5 left-0 w-full"
                 >
-                  <path
+                  <motion.path
                     d="M3 8.5C50 2.5 140 2.5 187 8"
                     stroke="#EDD43E"
                     strokeWidth="4.2"
                     strokeLinecap="round"
+                    initial={{ pathLength: 0 }}
+                    whileInView={{ pathLength: 1 }}
+                    viewport={{ once: true, amount: 0.5 }}
+                    transition={{
+                      duration: 0.75,
+                      delay: 0.15,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                   />
                 </svg>
               </span>
@@ -131,7 +145,7 @@ export function InstagramSection() {
             <span>Seguir a @granja2cunados</span>
             <span aria-hidden="true">↗</span>
           </a>
-        </div>
+        </motion.div>
 
         {/* Grilla de 6 publicaciones reales en formato 4:5 */}
         <div className="mt-9 grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">

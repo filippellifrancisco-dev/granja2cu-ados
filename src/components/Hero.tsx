@@ -85,28 +85,28 @@ function RoosterPerchSvg() {
         <path
           d="M47 26 C46 19, 53 15, 58 18 C61 12, 70 14, 70 21 C74 22, 74 28, 69 30 L50 30 Z"
           fill="#DB1D18"
-          stroke="#443E62"
+          stroke="#1B211E"
           strokeWidth="1.8"
         />
         {/* Cuerpo y cola arqueada */}
         <path
           d="M52 27 C46 28, 45 36, 48 45 C49 51, 47 58, 45 64 C42 74, 48 87, 60 89 C72 91, 80 80, 82 67 C84 61, 86 58, 92 55 C98 52, 102 48, 105 45 C97 46, 91 45, 86 42 C89 37, 94 37, 95 40 C100 34, 98 22, 88 21 C78 20, 72 30, 74 42 C70 49, 64 56, 59 55 C56 54, 57 46, 61 38 C64 33, 66 28, 62 25 C59 24, 55 26, 52 27 Z"
           fill="#F7D92E"
-          stroke="#443E62"
+          stroke="#1B211E"
           strokeWidth="2"
         />
         {/* Pico */}
         <path
           d="M49 32 C42 32, 38 36, 39 41 C42 39, 46 39, 49 38 Z"
           fill="#FAF4DF"
-          stroke="#443E62"
+          stroke="#1B211E"
           strokeWidth="1.6"
         />
         {/* Barbilla roja */}
         <path
           d="M49 39 C45 43, 45 50, 49 52 C53 51, 54 45, 51 40 Z"
           fill="#DB1D18"
-          stroke="#443E62"
+          stroke="#1B211E"
           strokeWidth="1.5"
         />
         {/* Ojo */}
@@ -116,7 +116,7 @@ function RoosterPerchSvg() {
           rx="2.6"
           ry="3.4"
           fill="#FFFFFF"
-          stroke="#443E62"
+          stroke="#1B211E"
           strokeWidth="1.4"
         />
         <circle cx="54.8" cy="32.2" r="1.5" fill="#2A263D" />
@@ -124,18 +124,18 @@ function RoosterPerchSvg() {
         <path
           d="M47 52 C35 53, 30 66, 36 77 C41 84, 52 86, 60 82 C54 78, 49 69, 47 52 Z"
           fill="#F7D92E"
-          stroke="#443E62"
+          stroke="#1B211E"
           strokeWidth="1.8"
         />
         {/* Bombilla */}
-        <path d="M50 64 L42 46" stroke="#443E62" strokeWidth="3.2" />
+        <path d="M50 64 L42 46" stroke="#1B211E" strokeWidth="3.2" />
         <path d="M50 64 L42 46" stroke="#E6E4EE" strokeWidth="1.2" />
         {/* Mate */}
         <circle
           cx="51"
           cy="70"
           r="9.5"
-          fill="#443E62"
+          fill="#1B211E"
           stroke="#2B2640"
           strokeWidth="1.6"
         />
@@ -148,7 +148,7 @@ const slide1RotatingPhrases = [
   "tu negocio",
   "tu carnicería",
   "tu supermercado",
-  "tu gastronomía",
+  "tu restaurante",
 ];
 
 export function Hero() {

@@ -28,7 +28,11 @@ export function CongeladosSection() {
       />
 
       {/* Fotografía a sangre en la derecha con máscara progresiva suave (cero corte vertical) */}
-      <div
+      <motion.div
+        initial={{ opacity: 0, scale: 1.04 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         className="relative h-[250px] w-full overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[62%] lg:[mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.28)_22%,rgba(0,0,0,0.82)_46%,black_68%)] lg:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.28)_22%,rgba(0,0,0,0.82)_46%,black_68%)]"
       >
         <Image
@@ -44,19 +48,19 @@ export function CongeladosSection() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E1E44] via-[#0E1E44]/25 to-transparent lg:hidden"
         />
-      </div>
+      </motion.div>
 
-      {/* Contenido alineado a la grilla del sitio */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.55, ease: "easeOut" }}
-        className="relative z-10 mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16 lg:py-20"
-      >
+      {/* Contenido alineado a la grilla del sitio con entrada escalonada */}
+      <div className="relative z-10 mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
         <div className="max-w-xl lg:max-w-[54%]">
           {/* Logo SVG versión clara directo sobre el azul marino, sin caja blanca */}
-          <div className="mb-6 w-[240px] sm:w-[280px]">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="mb-6 w-[240px] sm:w-[280px]"
+          >
             <Image
               src="/images/congelados-de-la-granja-white.svg"
               alt="Congelados de la Granja"
@@ -64,25 +68,53 @@ export function CongeladosSection() {
               height={96}
               className="h-auto w-full select-none"
             />
-          </div>
+          </motion.div>
 
-          <h2
+          <motion.h2
             id="congelados-de-la-granja-heading"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{
+              duration: 0.5,
+              delay: 0.08,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className="text-2xl font-bold leading-[1.12] text-white sm:text-3xl lg:text-[36px]"
           >
             Línea completa de{" "}
             <span className="text-[#88C3DF]">congelados y alimentos</span> para
             tu comercio
-          </h2>
+          </motion.h2>
 
-          <p className="mt-4 text-[15px] leading-relaxed text-white/78 sm:text-base">
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{
+              duration: 0.5,
+              delay: 0.14,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="mt-4 text-[15px] leading-relaxed text-white/78 sm:text-base"
+          >
             Resolvé en un mismo abastecimiento mayorista cortes congelados,
             prefritos, pollos IQF, fiambres y productos de almacén con entrega
             refrigerada propia.
-          </p>
+          </motion.p>
 
           {/* Rubros principales */}
-          <div className="mt-6 flex flex-wrap gap-2">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{
+              duration: 0.45,
+              delay: 0.2,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="mt-6 flex flex-wrap gap-2"
+          >
             {highlights.map((item) => (
               <span
                 key={item}
@@ -91,10 +123,20 @@ export function CongeladosSection() {
                 {item}
               </span>
             ))}
-          </div>
+          </motion.div>
 
           {/* CTAs redondeados sin outer glow */}
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{
+              duration: 0.45,
+              delay: 0.26,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="mt-8 flex flex-wrap items-center gap-3"
+          >
             <a
               href="https://congeladosdelagranja.com/"
               target="_blank"
@@ -123,9 +165,9 @@ export function CongeladosSection() {
             >
               Ver en catálogo
             </Link>
-          </div>
+          </motion.div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "motion/react";
 import { siteContent } from "@/data/site-content";
 
 const footerLinks = [
@@ -16,12 +19,19 @@ const footerLinks = [
 export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-brand-green text-white">
-      {/* Cinta fina superior con los 3 colores del logo */}
-      <div aria-hidden="true" className="grid h-1.5 w-full grid-cols-3">
+      {/* Cinta fina superior con los 3 colores del logo desplegándose suavemente */}
+      <motion.div
+        aria-hidden="true"
+        initial={{ scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+        className="grid h-1.5 w-full origin-left grid-cols-3"
+      >
         <span className="bg-brand-green" />
         <span className="bg-brand-yellow" />
         <span className="bg-brand-red" />
-      </div>
+      </motion.div>
 
       {/* Luz ambiental verde esmeralda sutil */}
       <div
@@ -34,7 +44,13 @@ export function Footer() {
       />
 
       <div className="relative mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
-        <div className="grid gap-10 md:grid-cols-12">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="grid gap-10 md:grid-cols-12"
+        >
           {/* Columna 1: Marca y redes */}
           <div className="md:col-span-5">
             <Link href="/" className="inline-block">
@@ -192,7 +208,7 @@ export function Footer() {
               <span aria-hidden="true">→</span>
             </a>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* Barra inferior full-width con separación sutil + firma fili. */}

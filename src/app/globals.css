@@ -2,14 +2,14 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #443e62;
+  --foreground: #1b211e;
   --brand-green: #078d39;
   --brand-green-hover: #06752f;
   --brand-red: #db1d18;
   --brand-red-hover: #bd1814;
   --brand-yellow: #edd43e;
-  --brand-plum: #443e62;
-  --brand-plum-hover: #35304e;
+  --brand-plum: #1b211e;
+  --brand-plum-hover: #111614;
   --surface-soft: #faf9f5;
 }
 
@@ -44,7 +44,7 @@ body {
 }
 
 .hero-dot-grid {
-  background-image: radial-gradient(rgba(68, 62, 98, 0.14) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(27, 33, 30, 0.11) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 

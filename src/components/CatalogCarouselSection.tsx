@@ -78,7 +78,13 @@ export function CatalogCarouselSection() {
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* Encabezado + controles de navegación */}
-        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end"
+        >
           <div className="max-w-xl">
             <h2
               id="home-catalog-carousel-heading"
@@ -93,11 +99,19 @@ export function CatalogCarouselSection() {
                   aria-hidden="true"
                   className="pointer-events-none absolute -bottom-1.5 left-0 w-full"
                 >
-                  <path
+                  <motion.path
                     d="M3 8.5C72 2.5 188 2.5 257 8"
                     stroke="#EDD43E"
                     strokeWidth="4.2"
                     strokeLinecap="round"
+                    initial={{ pathLength: 0 }}
+                    whileInView={{ pathLength: 1 }}
+                    viewport={{ once: true, amount: 0.5 }}
+                    transition={{
+                      duration: 0.75,
+                      delay: 0.15,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                   />
                 </svg>
               </span>
@@ -155,7 +169,7 @@ export function CatalogCarouselSection() {
               <span aria-hidden="true">→</span>
             </Link>
           </div>
-        </div>
+        </motion.div>
 
         {/* Filtros por categoría coherentes con la tienda */}
         <div className="mt-7 flex items-center gap-2 overflow-x-auto pb-2 lg:overflow-visible lg:pb-0">
@@ -194,13 +208,21 @@ export function CatalogCarouselSection() {
         <div className="relative mt-8">
           <div
             ref={trackRef}
-            className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="flex snap-x snap-mandatory gap-5 overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-smooth pb-4 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-          {filteredProducts.map((product) => {
+          {filteredProducts.map((product, index) => {
             const qty = getQuantity(product.id);
             return (
-              <article
+              <motion.article
                 key={product.id}
+                initial={{ opacity: 0, scale: 0.97 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.4,
+                  delay: Math.min(index, 5) * 0.05,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 className={`group flex w-[285px] shrink-0 snap-start flex-col overflow-hidden rounded-[24px] border bg-white transition-colors sm:w-[310px] ${
                   qty > 0
                     ? "border-brand-green/55 shadow-[0_8px_24px_rgba(7,141,57,0.08)]"
@@ -294,7 +316,7 @@ export function CatalogCarouselSection() {
                     )}
                   </div>
                 </div>
-              </article>
+              </motion.article>
             );
           })}
 

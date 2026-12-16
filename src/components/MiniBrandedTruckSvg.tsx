@@ -14,7 +14,7 @@ export function MiniBrandedTruckSvg() {
         height="16"
         rx="3"
         fill="#FFFFFF"
-        stroke="#443E62"
+        stroke="#1B211E"
         strokeWidth="2"
       />
       {/* Franja verde y sello rojo/amarillo de Granja 2 Cuñados */}
@@ -30,8 +30,8 @@ export function MiniBrandedTruckSvg() {
       {/* Cabina del camión */}
       <path
         d="M28 9 H36.5 L42 14.5 V20 H28 V9 Z"
-        fill="#443E62"
-        stroke="#443E62"
+        fill="#1B211E"
+        stroke="#1B211E"
         strokeWidth="1.8"
         strokeLinejoin="round"
       />
@@ -44,7 +44,7 @@ export function MiniBrandedTruckSvg() {
         cx="11"
         cy="22"
         r="3.6"
-        fill="#443E62"
+        fill="#1B211E"
         stroke="#FFFFFF"
         strokeWidth="1.4"
       />
@@ -53,7 +53,7 @@ export function MiniBrandedTruckSvg() {
         cx="35"
         cy="22"
         r="3.6"
-        fill="#443E62"
+        fill="#1B211E"
         stroke="#FFFFFF"
         strokeWidth="1.4"
       />

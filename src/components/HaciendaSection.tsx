@@ -26,10 +26,10 @@ export function HaciendaSection() {
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Izquierda: Fotografía real de hacienda con base operativa */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 22, scale: 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6"
           >
             <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-[28px] bg-[#0B1D13]">
@@ -98,11 +98,19 @@ export function HaciendaSection() {
                   aria-hidden="true"
                   className="pointer-events-none absolute -bottom-1.5 left-0 w-full"
                 >
-                  <path
+                  <motion.path
                     d="M3 8.5C64 2.5 174 2.5 237 8"
                     stroke="#EDD43E"
                     strokeWidth="4.2"
                     strokeLinecap="round"
+                    initial={{ pathLength: 0 }}
+                    whileInView={{ pathLength: 1 }}
+                    viewport={{ once: true, amount: 0.5 }}
+                    transition={{
+                      duration: 0.75,
+                      delay: 0.18,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                   />
                 </svg>
               </span>
@@ -115,11 +123,19 @@ export function HaciendaSection() {
               de cada uno de nuestros clientes.
             </p>
 
-            {/* Puntos clave limpios */}
+            {/* Puntos clave limpios con entrada escalonada */}
             <ul className="mt-6 space-y-2.5 border-t border-brand-plum/10 pt-5">
-              {producerHighlights.map((item) => (
-                <li
+              {producerHighlights.map((item, idx) => (
+                <motion.li
                   key={item}
+                  initial={{ opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{
+                    duration: 0.4,
+                    delay: 0.12 + idx * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   className="flex items-center gap-2.5 text-sm font-semibold text-brand-plum/85"
                 >
                   <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-green/12 text-brand-green">
@@ -137,7 +153,7 @@ export function HaciendaSection() {
                     </svg>
                   </span>
                   <span>{item}</span>
-                </li>
+                </motion.li>
               ))}
             </ul>
 
