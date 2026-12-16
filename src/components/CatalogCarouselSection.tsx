@@ -201,21 +201,23 @@ export function CatalogCarouselSection() {
             return (
               <article
                 key={product.id}
-                className={`group flex w-[285px] shrink-0 snap-start flex-col overflow-hidden rounded-[24px] border bg-[#FAF9F5] transition-colors sm:w-[310px] ${
+                className={`group flex w-[285px] shrink-0 snap-start flex-col overflow-hidden rounded-[24px] border bg-white transition-colors sm:w-[310px] ${
                   qty > 0
-                    ? "border-brand-green/55"
-                    : "border-brand-plum/12 hover:border-brand-green/40"
+                    ? "border-brand-green/55 shadow-[0_8px_24px_rgba(7,141,57,0.08)]"
+                    : "border-brand-plum/10 hover:border-brand-green/35 hover:shadow-[0_12px_30px_rgba(20,25,35,0.06)]"
                 }`}
               >
-                {/* Foto del producto */}
-                <div className="relative aspect-[4/3] overflow-hidden bg-white">
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    fill
-                    sizes="320px"
-                    className="object-cover transition-transform duration-500 group-hover:scale-106"
-                  />
+                {/* Escenario de foto cálido suave: el corte se ve entero sin recortes */}
+                <div className="relative aspect-[4/3] overflow-hidden bg-[#F5F3EC] p-4">
+                  <div className="relative h-full w-full">
+                    <Image
+                      src={product.image}
+                      alt={product.name}
+                      fill
+                      sizes="320px"
+                      className="object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
 
                   {product.badge && (
                     <span
@@ -228,21 +230,17 @@ export function CatalogCarouselSection() {
                   )}
 
                   {qty > 0 && (
-                    <span className="absolute right-3 top-3 inline-flex items-center rounded-full border-2 border-brand-yellow bg-brand-green px-2.5 py-0.5 text-[11px] font-bold text-white">
+                    <span className="absolute right-3 top-3 inline-flex items-center rounded-full bg-brand-green px-2.5 py-0.5 text-[11px] font-semibold text-white">
                       {qty} en pedido
                     </span>
                   )}
-
-                  <span className="absolute bottom-3 left-3 inline-flex items-center rounded-full border border-brand-plum/10 bg-white/95 px-3 py-1 text-[11px] font-semibold text-brand-plum backdrop-blur-xs">
-                    {product.category}
-                  </span>
                 </div>
 
                 {/* Detalle + acción rápida de carrito */}
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
                     <p className="text-xs font-semibold text-brand-green">
-                      {product.unit}
+                      {product.category} · {product.unit}
                     </p>
                     <h3 className="mt-1 text-lg font-bold leading-snug text-brand-plum">
                       {product.name}
@@ -252,7 +250,7 @@ export function CatalogCarouselSection() {
                     </p>
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between gap-3 border-t border-dashed border-brand-plum/18 pt-3.5">
+                  <div className="mt-4 flex items-center justify-between gap-3 border-t border-brand-plum/10 pt-3.5">
                     <div>
                       <p className="text-[11px] font-medium text-brand-plum/55">
                         Mayorista
