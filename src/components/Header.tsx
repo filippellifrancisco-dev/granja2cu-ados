@@ -12,6 +12,7 @@ import {
 } from "motion/react";
 import { AnnouncementBar } from "./AnnouncementBar";
 import { useCart } from "@/context/CartContext";
+import { formatArs } from "@/data/catalog";
 
 const leftNavItems = [
   { label: "Inicio", href: "/" },
@@ -34,7 +35,7 @@ const allNavItems = [
 
 export function Header() {
   const pathname = usePathname();
-  const { totalItems, openCart } = useCart();
+  const { totalItems, subtotal, openCart } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -386,14 +387,14 @@ export function Header() {
                 aria-label={`Abrir tu pedido${
                   totalItems > 0 ? ` (${totalItems} productos)` : ""
                 }`}
-                className={`relative inline-flex h-full cursor-pointer items-center justify-center rounded-r-full pl-2.5 pr-3 transition-colors duration-200 sm:pl-3 sm:pr-3.5 ${
+                className={`relative inline-flex h-full cursor-pointer items-center justify-center gap-1.5 rounded-r-full pl-2.5 pr-3 transition-colors duration-200 sm:pl-3 sm:pr-3.5 ${
                   isTransparent
                     ? "text-brand-plum hover:bg-brand-green/10 hover:text-brand-green"
                     : "text-white hover:bg-white/15"
                 }`}
               >
                 <svg
-                  className="h-[18px] w-[18px]"
+                  className="h-[18px] w-[18px] shrink-0"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -407,9 +408,14 @@ export function Header() {
                   <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
                 </svg>
                 {totalItems > 0 && (
-                  <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-white bg-brand-red px-1 text-[10px] font-bold text-white">
-                    {totalItems}
-                  </span>
+                  <>
+                    <span className="hidden whitespace-nowrap text-[13px] font-bold sm:inline">
+                      {formatArs(subtotal)}
+                    </span>
+                    <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-white bg-brand-red px-1 text-[10px] font-bold text-white">
+                      {totalItems}
+                    </span>
+                  </>
                 )}
               </motion.button>
             </div>

@@ -36,7 +36,7 @@ export const productCategories: ProductCategory[] = [
 export const catalogProducts: Product[] = [
   {
     "id": "capon-de-cerdo-con-cabeza",
-    "name": "Capon de Cerdo con Cabeza",
+    "name": "Capón de Cerdo con Cabeza",
     "category": "Media res",
     "unit": "Por kilo",
     "price": 4099,
@@ -50,7 +50,7 @@ export const catalogProducts: Product[] = [
     "unit": "Vaquillona",
     "price": 9700,
     "description": "Llevala entera o depostada. Los cortes que componen la Media Res son: Asado Vacio Entraña Matambre Bife Ancho y Angosto Tapa de Asado Colita de Cuadril Cuadril.",
-    "image": "/images/catalog/media-res.jpg"
+    "image": "/images/catalog/media-res.webp"
   },
   {
     "id": "media-res-de-cerdo",
@@ -68,7 +68,7 @@ export const catalogProducts: Product[] = [
     "unit": "Novillo",
     "price": 11499,
     "description": "Llevalo entero o cortado. Corte seleccionado de alta rotación para mostrador de carnicerías, parrillas y gastronomía.",
-    "image": "/images/catalog/bife-con-lomo.jpg"
+    "image": "/images/catalog/bife-con-lomo.webp"
   },
   {
     "id": "completo-1",
@@ -77,7 +77,7 @@ export const catalogProducts: Product[] = [
     "unit": "Novillo",
     "price": 12499,
     "description": "Llevalo entero o cortado. Corte seleccionado de alta rotación para mostrador de carnicerías, parrillas y gastronomía.",
-    "image": "/images/catalog/completo-1.jpg"
+    "image": "/images/catalog/completo-1.webp"
   },
   {
     "id": "delantero",
@@ -86,7 +86,7 @@ export const catalogProducts: Product[] = [
     "unit": "Novillo",
     "price": 9099,
     "description": "Llevalo entero o depostado. Corte seleccionado de alta rotación para mostrador de carnicerías, parrillas y gastronomía.",
-    "image": "/images/catalog/delantero.jpg"
+    "image": "/images/catalog/delantero.webp"
   },
   {
     "id": "mocho",
@@ -104,7 +104,7 @@ export const catalogProducts: Product[] = [
     "unit": "Novillo",
     "price": 11999,
     "description": "Llevalo entero o depostado. Corte seleccionado de alta rotación para mostrador de carnicerías, parrillas y gastronomía.",
-    "image": "/images/catalog/parrilero.jpg"
+    "image": "/images/catalog/parrilero.webp"
   },
   {
     "id": "pecho",
@@ -113,7 +113,7 @@ export const catalogProducts: Product[] = [
     "unit": "Novillo",
     "price": 8499,
     "description": "Llevalo entero o depostado. Corte seleccionado de alta rotación para mostrador de carnicerías, parrillas y gastronomía.",
-    "image": "/images/catalog/pecho.jpg"
+    "image": "/images/catalog/pecho.webp"
   },
   {
     "id": "pistola",
@@ -131,7 +131,7 @@ export const catalogProducts: Product[] = [
     "unit": "Fp62",
     "price": 13990,
     "description": "Llevala entera, cortada y/o marcada. Corte seleccionado de alta rotación para mostrador de carnicerías, parrillas y gastronomía.",
-    "image": "/images/catalog/plancha-de-asado.jpg"
+    "image": "/images/catalog/plancha-de-asado.webp"
   },
   {
     "id": "bife-ancho",
@@ -149,7 +149,7 @@ export const catalogProducts: Product[] = [
     "unit": "Por kilo",
     "price": 15490,
     "description": "Llevalo x unidad o en caja x 20kg. Envasado al vacío para conservar frescura, terneza y mayor vida útil en cámara.",
-    "image": "/images/catalog/bola-de-lomo.jpg"
+    "image": "/images/catalog/bola-de-lomo.webp"
   },
   {
     "id": "colita-de-cuadril",
@@ -167,7 +167,7 @@ export const catalogProducts: Product[] = [
     "unit": "Por kilo",
     "price": 14990,
     "description": "Llevalo x unidad o en caja x 20kg. Envasado al vacío para conservar frescura, terneza y mayor vida útil en cámara.",
-    "image": "/images/catalog/cuadrada.jpg"
+    "image": "/images/catalog/cuadrada.webp"
   },
   {
     "id": "cuadril-1",
@@ -176,7 +176,7 @@ export const catalogProducts: Product[] = [
     "unit": "Por kilo",
     "price": 18990,
     "description": "Llevalo x unidad o en caja x 20kg. Envasado al vacío para conservar frescura, terneza y mayor vida útil en cámara.",
-    "image": "/images/catalog/cuadril-1.jpg"
+    "image": "/images/catalog/cuadril-1.webp"
   },
   {
     "id": "lomo",
@@ -194,7 +194,7 @@ export const catalogProducts: Product[] = [
     "unit": "Por kilo",
     "price": 14490,
     "description": "Llevalo x unidad o en caja x 20kg. Envasado al vacío para conservar frescura, terneza y mayor vida útil en cámara.",
-    "image": "/images/catalog/matambre.jpg"
+    "image": "/images/catalog/matambre.webp"
   },
   {
     "id": "nalga-con-tapa",
@@ -257,7 +257,7 @@ export const catalogProducts: Product[] = [
     "unit": "Por kilo",
     "price": 16990,
     "description": "Llevalo x unidad o en caja x 20kg. Envasado al vacío para conservar frescura, terneza y mayor vida útil en cámara.",
-    "image": "/images/catalog/vacio.jpg"
+    "image": "/images/catalog/vacio.webp"
   },
   {
     "id": "suprema-iqf-congelada-x12kg",
@@ -266,7 +266,7 @@ export const catalogProducts: Product[] = [
     "unit": "Venta mayorista · Por caja",
     "price": 7399,
     "description": "Contiene 6 bolsas de 2kg cada una. Abastecimiento avícola mayorista con cadena de frío controlada para comercios y gastronomía.",
-    "image": "/images/catalog/suprema-iqf-congelada-x12kg.jpg"
+    "image": "/images/catalog/suprema-iqf-congelada-x12kg.webp"
   },
   {
     "id": "1-4-trasero-de-pollo-congelado-x-caja-de-15kg-aprox",
@@ -275,7 +275,7 @@ export const catalogProducts: Product[] = [
     "unit": "Por kilo",
     "price": 3499,
     "description": "Llevalo en bolsas x 5kg o en caja x 15kg. NO VENDEMOS POR MENOS KILOS.",
-    "image": "/images/catalog/1-4-trasero-de-pollo-congelado-x-caja-de-15kg-aprox.jpg"
+    "image": "/images/catalog/1-4-trasero-de-pollo-congelado-x-caja-de-15kg-aprox.webp"
   },
   {
     "id": "suprema-bloque-congelado-x20kg",
@@ -284,7 +284,7 @@ export const catalogProducts: Product[] = [
     "unit": "Por kilo",
     "price": 6999,
     "description": "Llevalas x bolsas de 5kg o en caja x 20kg. NO VENDEMOS POR MENOS KILOS.",
-    "image": "/images/catalog/suprema-bloque-congelado-x20kg.jpg",
+    "image": "/images/catalog/suprema-bloque-congelado-x20kg.webp",
     "badge": "Destacado",
     "badgeTone": "red"
   },
@@ -295,7 +295,7 @@ export const catalogProducts: Product[] = [
     "unit": "Por kilo",
     "price": 8200,
     "description": "Llevalo en bolsas de 2 a 5kg. Corte porcino fresco seleccionado de excelente rinde para mostrador y cocina profesional.",
-    "image": "/images/catalog/bife-de-carre-con-hueso.jpg"
+    "image": "/images/catalog/bife-de-carre-con-hueso.webp"
   },
   {
     "id": "bondiola-congelada-x-caja-de-20kg-aprox",
@@ -304,7 +304,7 @@ export const catalogProducts: Product[] = [
     "unit": "Por kilo",
     "price": 7999,
     "description": "Llevala x unidad. Corte porcino fresco seleccionado de excelente rinde para mostrador y cocina profesional.",
-    "image": "/images/catalog/bondiola-congelada-x-caja-de-20kg-aprox.jpg"
+    "image": "/images/catalog/bondiola-congelada-x-caja-de-20kg-aprox.webp"
   },
   {
     "id": "bondiola-congelada-en-caja-x-20kg",
@@ -313,7 +313,7 @@ export const catalogProducts: Product[] = [
     "unit": "Venta mayorista · Por caja",
     "price": 7499,
     "description": "Llevalo en caja x 20kg. Corte porcino fresco seleccionado de excelente rinde para mostrador y cocina profesional.",
-    "image": "/images/catalog/bondiola-congelada-en-caja-x-20kg.jpg",
+    "image": "/images/catalog/bondiola-congelada-en-caja-x-20kg.webp",
     "badge": "Más pedido",
     "badgeTone": "green"
   },
@@ -324,7 +324,7 @@ export const catalogProducts: Product[] = [
     "unit": "Por kilo",
     "price": 8799,
     "description": "Bolsa de 2 a 5kg aprox. Corte porcino fresco seleccionado de excelente rinde para mostrador y cocina profesional.",
-    "image": "/images/catalog/bondiola-en-rodajas-congelada.jpg",
+    "image": "/images/catalog/bondiola-en-rodajas-congelada.webp",
     "badge": "Calidad premium",
     "badgeTone": "yellow"
   },
@@ -335,7 +335,7 @@ export const catalogProducts: Product[] = [
     "unit": "Por kilo",
     "price": 9399,
     "description": "Corte porcino fresco seleccionado de excelente rinde para mostrador y cocina profesional.",
-    "image": "/images/catalog/bondiola-de-cerdo.jpg"
+    "image": "/images/catalog/bondiola-de-cerdo.webp"
   },
   {
     "id": "carre-de-cerdo",
@@ -344,7 +344,7 @@ export const catalogProducts: Product[] = [
     "unit": "Por kilo",
     "price": 7399,
     "description": "Corte porcino fresco seleccionado de excelente rinde para mostrador y cocina profesional.",
-    "image": "/images/catalog/carre-de-cerdo.jpg"
+    "image": "/images/catalog/carre-de-cerdo.webp"
   },
   {
     "id": "chorizo-puro-cerdo",
@@ -353,7 +353,7 @@ export const catalogProducts: Product[] = [
     "unit": "Por kilo",
     "price": 7899,
     "description": "Solo se vende x gancho. Corte porcino fresco seleccionado de excelente rinde para mostrador y cocina profesional.",
-    "image": "/images/catalog/chorizo-puro-cerdo.jpg",
+    "image": "/images/catalog/chorizo-puro-cerdo.webp",
     "badge": "Calidad premium",
     "badgeTone": "yellow"
   },
@@ -364,7 +364,7 @@ export const catalogProducts: Product[] = [
     "unit": "Por kilo",
     "price": 4999,
     "description": "Corte porcino fresco seleccionado de excelente rinde para mostrador y cocina profesional.",
-    "image": "/images/catalog/paleta-con-hueso.jpg"
+    "image": "/images/catalog/paleta-con-hueso.webp"
   },
   {
     "id": "pechito-de-cerdo-1",
@@ -373,7 +373,7 @@ export const catalogProducts: Product[] = [
     "unit": "Por kilo",
     "price": 7899,
     "description": "Corte porcino fresco seleccionado de excelente rinde para mostrador y cocina profesional.",
-    "image": "/images/catalog/pechito-de-cerdo-1.jpg"
+    "image": "/images/catalog/pechito-de-cerdo-1.webp"
   },
   {
     "id": "jamon-con-hueso-pernil",
@@ -382,7 +382,7 @@ export const catalogProducts: Product[] = [
     "unit": "Por kilo",
     "price": 5499,
     "description": "Corte porcino fresco seleccionado de excelente rinde para mostrador y cocina profesional.",
-    "image": "/images/catalog/jamon-con-hueso-pernil.jpg"
+    "image": "/images/catalog/jamon-con-hueso-pernil.webp"
   },
   {
     "id": "gancho-de-morcilla",
@@ -391,7 +391,7 @@ export const catalogProducts: Product[] = [
     "unit": "Por kilo",
     "price": 4499,
     "description": "Solo se vende x gancho. Elaboración tradicional de alta rotación, ideal para carnicerías, parrillas y rotiserías.",
-    "image": "/images/catalog/gancho-de-morcilla.jpg",
+    "image": "/images/catalog/gancho-de-morcilla.webp",
     "badge": "Más pedido",
     "badgeTone": "green"
   },
@@ -402,7 +402,7 @@ export const catalogProducts: Product[] = [
     "unit": "Por kilo",
     "price": 11699,
     "description": "Solo se vende x gancho. Elaboración tradicional de alta rotación, ideal para carnicerías, parrillas y rotiserías.",
-    "image": "/images/catalog/salchicha-parrillera.jpg",
+    "image": "/images/catalog/salchicha-parrillera.webp",
     "badge": "Destacado",
     "badgeTone": "red"
   },

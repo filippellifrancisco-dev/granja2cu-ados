@@ -36,15 +36,15 @@ export default function TiendaLoading() {
       {/* Grilla esqueleto de tarjetas de productos */}
       <section className="bg-white py-8 sm:py-10">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:gap-7 lg:grid-cols-3">
             {SKELETON_CARDS.map((card) => (
               <div
                 key={card}
                 className="flex flex-col overflow-hidden rounded-[24px] border border-brand-plum/10 bg-white"
               >
                 {/* Escenario de imagen esqueleto */}
-                <div className="relative aspect-[4/3] w-full bg-[#F5F3EC] p-5">
-                  <div className="h-full w-full animate-pulse rounded-2xl bg-[#EAE6DA]" />
+                <div className="relative aspect-[4/3] w-full border-b border-brand-plum/6 bg-white p-5">
+                  <div className="h-full w-full animate-pulse rounded-2xl bg-brand-plum/6" />
                 </div>
 
                 {/* Cuerpo esqueleto */}

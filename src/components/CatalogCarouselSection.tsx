@@ -229,15 +229,15 @@ export function CatalogCarouselSection() {
                     : "border-brand-plum/10 hover:border-brand-green/35 hover:shadow-[0_12px_30px_rgba(20,25,35,0.06)]"
                 }`}
               >
-                {/* Escenario de foto cálido suave: el corte se ve entero sin recortes */}
-                <div className="relative aspect-[4/3] overflow-hidden bg-[#F5F3EC] p-4">
+                {/* Escenario blanco limpio que toma un tinte verde suave de marca al pasar el cursor */}
+                <div className="relative aspect-[4/3] overflow-hidden border-b border-brand-plum/6 bg-white p-4 transition-colors duration-300 ease-out group-hover:bg-[#DFF2E6]">
                   <div className="relative h-full w-full">
                     <Image
                       src={product.image}
                       alt={product.name}
                       fill
                       sizes="320px"
-                      className="object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
+                      className="object-contain transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
 

@@ -78,7 +78,7 @@ export default function TiendaPage() {
   return (
     <PageShell>
       {/* Cabecera limpia y jerarquizada: Título → Categorías + Buscador → Barra de envío sin cargo */}
-      <section className="relative overflow-hidden border-b border-brand-plum/8 pb-6 pt-0 sm:pb-7 sm:pt-1">
+      <section className="relative overflow-hidden border-b border-brand-plum/8 pb-5 pt-0 sm:pb-6">
         <div
           aria-hidden="true"
           className="hero-dot-grid pointer-events-none absolute inset-0 opacity-40"
@@ -86,9 +86,9 @@ export default function TiendaPage() {
 
         <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
           {/* 1. Título + buscador alineados a la misma altura (cero superposición) */}
-          <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
-              <h1 className="text-3xl font-bold leading-[1.08] text-brand-plum sm:text-[42px]">
+              <h1 className="text-3xl font-bold leading-[1.08] text-brand-plum sm:text-[40px]">
                 Elegí tus cortes en el{" "}
                 <span className="relative inline-block text-brand-green">
                   mostrador
@@ -170,7 +170,7 @@ export default function TiendaPage() {
           </div>
 
           {/* 2. Barra de categorías a ancho completo con aire limpio */}
-          <div className="mt-6 flex items-center gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible sm:pb-0">
+          <div className="mt-4 flex items-center gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible sm:pb-0">
             {productCategories.map((category) => {
               const isActive = selectedCategory === category;
               return (
@@ -210,7 +210,7 @@ export default function TiendaPage() {
           </div>
 
           {/* 3. Barra horizontal de envío sin cargo debajo de las categorías (ancho completo, aireado y sin solapamientos) */}
-          <div className="mt-4 flex flex-col gap-4 rounded-2xl border border-brand-plum/10 bg-white px-5 py-3.5 sm:flex-row sm:items-center sm:gap-6">
+          <div className="mt-3.5 flex flex-col gap-3 rounded-2xl border border-brand-plum/10 bg-white px-5 py-3 sm:flex-row sm:items-center sm:gap-6">
             <div className="shrink-0 text-[13px] font-semibold">
               {hasFreeShipping ? (
                 <span className="inline-flex items-center gap-1.5 text-brand-green">
@@ -319,7 +319,7 @@ export default function TiendaPage() {
               </button>
             </div>
           ) : (
-            <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-2 gap-3 sm:gap-7 lg:grid-cols-3">
               {filteredProducts.map((product) => {
                 const qty = getQuantity(product.id);
                 return (
@@ -330,31 +330,31 @@ export default function TiendaPage() {
                     animate={{ opacity: 1, y: 0 }}
                     whileHover={{ y: -5 }}
                     transition={{ type: "spring", stiffness: 260, damping: 24 }}
-                    className={`group relative flex flex-col overflow-hidden rounded-[24px] border bg-white transition-colors ${
+                    className={`group relative flex flex-col overflow-hidden rounded-[18px] border bg-white transition-colors sm:rounded-[24px] ${
                       qty > 0
-                        ? "border-brand-green/55 shadow-[0_8px_24px_rgba(7,141,57,0.08)]"
+                        ? "border-brand-green/55 shadow-[0_8px_24px_rgba(20,25,35,0.06)]"
                         : "border-brand-plum/10 hover:border-brand-green/35 hover:shadow-[0_12px_30px_rgba(20,25,35,0.06)]"
                     }`}
                   >
-                    {/* Escenario de foto cálido suave: el corte se ve entero sin recortes */}
+                    {/* Escenario blanco limpio que toma un tinte verde suave de marca al pasar el cursor */}
                     <button
                       type="button"
                       onClick={() => setActiveProduct(product)}
                       aria-label={`Ver detalle de ${product.name}`}
-                      className="relative aspect-[4/3] w-full cursor-pointer overflow-hidden bg-[#F5F3EC] p-4 text-left"
+                      className="relative aspect-[4/3] w-full cursor-pointer overflow-hidden border-b border-brand-plum/6 bg-white p-2.5 text-left transition-colors duration-300 ease-out group-hover:bg-[#DFF2E6] sm:p-4"
                     >
                       <div className="relative h-full w-full">
                         {!loadedImages[product.id] && (
                           <div
                             aria-hidden="true"
-                            className="absolute inset-1 animate-pulse rounded-2xl bg-[#EAE6DA]"
+                            className="absolute inset-1 animate-pulse rounded-2xl bg-brand-plum/6"
                           />
                         )}
                         <Image
                           src={product.image}
                           alt={product.name}
                           fill
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
                           onLoad={() =>
                             setLoadedImages((prev) =>
                               prev[product.id]
@@ -362,7 +362,7 @@ export default function TiendaPage() {
                                 : { ...prev, [product.id]: true }
                             )
                           }
-                          className={`object-contain mix-blend-multiply transition-all duration-500 group-hover:scale-105 ${
+                          className={`object-contain transition-all duration-500 group-hover:scale-105 ${
                             loadedImages[product.id]
                               ? "opacity-100"
                               : "opacity-0"
@@ -373,7 +373,7 @@ export default function TiendaPage() {
                       {/* Etiqueta destacada redondeada */}
                       {product.badge && (
                         <span
-                          className={`absolute left-3.5 top-3.5 rounded-full px-3 py-1 text-[11px] font-bold ${
+                          className={`absolute left-2 top-2 rounded-full px-2 py-0.5 text-[10px] font-bold sm:left-3.5 sm:top-3.5 sm:px-3 sm:py-1 sm:text-[11px] ${
                             badgeToneClasses[product.badgeTone ?? "green"]
                           }`}
                         >
@@ -386,24 +386,25 @@ export default function TiendaPage() {
                         <motion.span
                           initial={{ scale: 0.7, opacity: 0 }}
                           animate={{ scale: 1, opacity: 1 }}
-                          className="absolute right-3.5 top-3.5 inline-flex items-center rounded-full bg-brand-green px-2.5 py-1 text-[11px] font-semibold text-white"
+                          className="absolute right-2 top-2 inline-flex items-center rounded-full bg-brand-green px-2 py-0.5 text-[10px] font-semibold text-white sm:right-3.5 sm:top-3.5 sm:px-2.5 sm:py-1 sm:text-[11px]"
                         >
-                          {qty} en pedido
+                          {qty}
+                          <span className="hidden sm:inline">&nbsp;en pedido</span>
                         </motion.span>
                       )}
 
-                      <span className="absolute bottom-3 right-3.5 inline-flex items-center rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold text-brand-plum opacity-0 shadow-xs transition-opacity duration-200 group-hover:opacity-100">
+                      <span className="absolute bottom-3 right-3.5 hidden items-center rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold text-brand-plum opacity-0 shadow-xs transition-opacity duration-200 group-hover:opacity-100 sm:inline-flex">
                         Ver detalle
                       </span>
                     </button>
 
                     {/* Cuerpo limpio sobre blanco */}
-                    <div className="flex flex-1 flex-col justify-between p-5">
+                    <div className="flex flex-1 flex-col justify-between p-3 sm:p-5">
                       <div>
-                        <p className="text-xs font-semibold text-brand-green">
+                        <p className="truncate text-[11px] font-semibold text-brand-green sm:text-xs">
                           {product.category} · {product.unit}
                         </p>
-                        <h2 className="mt-1 text-xl font-bold leading-snug text-brand-plum">
+                        <h2 className="mt-0.5 line-clamp-2 text-[14px] font-bold leading-snug text-brand-plum sm:mt-1 sm:line-clamp-none sm:text-xl">
                           <button
                             type="button"
                             onClick={() => setActiveProduct(product)}
@@ -412,18 +413,18 @@ export default function TiendaPage() {
                             {product.name}
                           </button>
                         </h2>
-                        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-brand-plum/70">
+                        <p className="mt-2 hidden line-clamp-2 text-sm leading-relaxed text-brand-plum/70 sm:block">
                           {product.description}
                         </p>
                       </div>
 
                       {/* Pie con precio mayorista y acción */}
-                      <div className="mt-5 flex items-center justify-between gap-3 border-t border-brand-plum/10 pt-4">
+                      <div className="mt-3 flex flex-col gap-2.5 border-t border-brand-plum/10 pt-2.5 sm:mt-5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-4">
                         <div>
-                          <p className="text-[11px] font-medium text-brand-plum/55">
+                          <p className="text-[10px] font-medium text-brand-plum/55 sm:text-[11px]">
                             Precio mayorista
                           </p>
-                          <p className="text-xl font-bold text-brand-plum">
+                          <p className="text-[16px] font-bold text-brand-plum sm:text-xl">
                             {formatArs(product.price)}
                           </p>
                         </div>
@@ -433,12 +434,12 @@ export default function TiendaPage() {
                             type="button"
                             whileTap={{ scale: 0.95 }}
                             onClick={() => addItem(product, 1)}
-                            className="inline-flex h-10 cursor-pointer items-center justify-center rounded-full bg-brand-green px-5 text-sm font-semibold text-white transition-colors hover:bg-[#05732E]"
+                            className="inline-flex h-9 w-full cursor-pointer items-center justify-center rounded-full bg-brand-green px-3 text-xs font-semibold text-white transition-colors hover:bg-[#05732E] sm:h-10 sm:w-auto sm:px-5 sm:text-sm"
                           >
                             <span>Agregar</span>
                           </motion.button>
                         ) : (
-                          <div className="inline-flex h-10 items-center rounded-full border-2 border-brand-green bg-white px-1">
+                          <div className="inline-flex h-9 w-full items-center justify-between rounded-full border-2 border-brand-green bg-white px-1 sm:h-10 sm:w-auto sm:justify-center">
                             <button
                               type="button"
                               onClick={() =>
@@ -529,7 +530,7 @@ export default function TiendaPage() {
                       alt={activeProduct.name}
                       fill
                       sizes="(max-width: 640px) 100vw, 340px"
-                      className="object-contain mix-blend-multiply"
+                      className="object-contain"
                     />
                   </div>
                   {activeProduct.badge && (
@@ -626,34 +627,29 @@ export default function TiendaPage() {
         })()}
       </AnimatePresence>
 
-      {/* Barra flotante inferior limpia y elevada */}
+      {/* Barra inferior de pedido: visible solo en móvil (en desktop el carrito sticky + subtotal están siempre visibles arriba) */}
       <AnimatePresence>
         {totalItems > 0 && (
           <motion.div
-            initial={{ y: 80, opacity: 0 }}
+            initial={{ y: 72, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            exit={{ y: 80, opacity: 0 }}
+            exit={{ y: 72, opacity: 0 }}
             transition={{ type: "spring", stiffness: 280, damping: 26 }}
-            className="fixed bottom-5 left-1/2 z-40 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2"
+            className="fixed bottom-4 left-1/2 z-40 w-[calc(100%-1.5rem)] max-w-md -translate-x-1/2 sm:hidden"
           >
-            <div className="flex items-center justify-between gap-3 rounded-full border border-brand-plum/12 bg-white/95 py-2 pl-3 pr-2.5 shadow-[0_14px_38px_rgba(20,25,35,0.16)] backdrop-blur-md">
-              <div className="flex min-w-0 items-center gap-3">
-                <span className="flex h-10 min-w-10 shrink-0 items-center justify-center rounded-full bg-brand-green px-2.5 text-sm font-bold text-white">
+            <div className="flex items-center justify-between gap-3 rounded-full bg-brand-green py-2 pl-3 pr-2 text-white">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <span className="flex h-9 min-w-9 shrink-0 items-center justify-center rounded-full bg-white/18 px-2 text-sm font-bold text-white">
                   {totalItems}
                 </span>
                 <div className="min-w-0">
-                  <div className="flex items-baseline gap-2">
-                    <p className="text-base font-bold text-brand-plum">
-                      {formatArs(subtotal)}
-                    </p>
-                    <span className="hidden text-xs font-medium text-brand-plum/50 sm:inline">
-                      · {totalItems === 1 ? "1 producto" : `${totalItems} productos`}
-                    </span>
-                  </div>
-                  <p className="truncate text-xs font-medium text-brand-green">
+                  <p className="text-sm font-bold leading-tight text-white">
+                    {formatArs(subtotal)}
+                  </p>
+                  <p className="truncate text-[11px] font-medium text-white/85">
                     {hasFreeShipping
                       ? "Envío sin cargo desbloqueado"
-                      : `Faltan ${formatArs(remainingForFreeShipping)} para envío sin cargo`}
+                      : `Faltan ${formatArs(remainingForFreeShipping)}`}
                   </p>
                 </div>
               </div>
@@ -661,7 +657,7 @@ export default function TiendaPage() {
               <button
                 type="button"
                 onClick={openCart}
-                className="inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-brand-green px-5 text-sm font-semibold text-white transition-colors hover:bg-[#05732E]"
+                className="inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-full bg-white px-4 text-xs font-bold text-brand-green transition-colors hover:bg-brand-yellow hover:text-brand-plum"
               >
                 <span>Ver pedido</span>
                 <span aria-hidden="true">→</span>
