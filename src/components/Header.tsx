@@ -81,7 +81,7 @@ export function Header() {
           isTransparent ? "opacity-100" : "opacity-0"
         }`}
       />
-      <header className="fixed left-0 right-0 top-10 z-[55] w-full px-4 sm:px-6">
+      <header className="fixed left-0 right-0 top-8 z-[55] w-full px-4 sm:px-6">
         {/* Barra angosta clásica: transparente sobre el Hero y blanca pegada a la barra verde al scrollear */}
         <div
           className={`relative mx-auto grid h-16 max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-b-2xl rounded-t-none border-x border-b border-t-0 px-4 transition-all duration-300 sm:px-6 ${

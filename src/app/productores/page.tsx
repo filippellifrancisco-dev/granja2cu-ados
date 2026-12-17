@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "motion/react";
 import { PageShell } from "@/components/PageShell";
 import { siteContent } from "@/data/site-content";
@@ -15,15 +14,17 @@ const pillarAccents = [
 export default function ProductoresPage() {
   return (
     <PageShell fullBleedTop>
-      {/* 1. Portada cinematográfica full-bleed de Compra de Hacienda */}
+      {/* 1. Portada cinematográfica full-bleed de Compra de Hacienda con video de campo bonaerense */}
       <section className="relative flex min-h-[560px] w-full items-center overflow-hidden bg-[#0A1C13] pb-16 pt-36 sm:min-h-[620px] sm:pb-20 sm:pt-40">
-        <Image
-          src={siteContent.images.hacienda}
-          alt="Compra directa de hacienda Granja 2 Cuñados"
-          fill
-          sizes="100vw"
-          className="pointer-events-none object-cover object-center"
-          preload
+        <video
+          src="/videos/productores-opt.mp4"
+          poster="/videos/productores-poster.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
         />
 
         {/* Degradé direccional de izquierda a derecha */}

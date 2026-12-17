@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { PageShell } from "@/components/PageShell";
@@ -314,8 +315,8 @@ export default function ContactoPage() {
             </motion.div>
           </div>
 
-          {/* Franja inferior limpia con horarios y sede en el verde exacto del logo */}
-          <div className="mt-10 grid gap-6 rounded-[28px] bg-brand-green p-7 text-white sm:p-9 md:grid-cols-2">
+          {/* Franja inferior limpia con horarios, sede y el gallo de atención sobre el verde exacto del logo */}
+          <div className="mt-10 grid items-center gap-6 rounded-[28px] bg-brand-green p-7 text-white sm:p-9 md:grid-cols-[1fr_1fr_auto]">
             <div>
               <p className="text-xs font-semibold text-brand-yellow">
                 Horarios de atención
@@ -332,6 +333,21 @@ export default function ContactoPage() {
                 {siteContent.contact.legalAddress}
               </p>
             </div>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92, y: 8 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
+              className="mx-auto flex shrink-0 items-center justify-center md:mx-0 md:justify-end"
+            >
+              <Image
+                src="/images/contacto-rooster.webp"
+                alt="Atención mayorista Granja 2 Cuñados"
+                width={598}
+                height={702}
+                className="h-36 w-auto select-none object-contain sm:h-40"
+              />
+            </motion.div>
           </div>
 
           {/* Preguntas frecuentes mayoristas */}
