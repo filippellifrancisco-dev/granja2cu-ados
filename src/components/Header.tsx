@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   AnimatePresence,
   motion,
@@ -38,11 +38,25 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [heroSlideIdx, setHeroSlideIdx] = useState(0);
 
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (latest) => {
     setScrolled(latest > 260);
   });
+
+  useEffect(() => {
+    const handleHeroSlide = (event: Event) => {
+      const idx = (event as CustomEvent<number>).detail;
+      if (typeof idx === "number") {
+        setHeroSlideIdx(idx);
+      }
+    };
+    window.addEventListener("granja2:hero-slide", handleHeroSlide);
+    return () => {
+      window.removeEventListener("granja2:hero-slide", handleHeroSlide);
+    };
+  }, []);
 
   const activeNavHref = pathname.startsWith("/blog") ? "/blog" : pathname;
   const highlightedHref = hoveredHref ?? activeNavHref;
@@ -53,7 +67,9 @@ export function Header() {
     pathname === "/zonas-de-envio" ||
     pathname === "/productores";
   const isTransparent = hasDarkHero && !scrolled;
-  const showMedallion = pathname === "/" && !scrolled;
+  const isHomeTop = pathname === "/" && !scrolled;
+  const showMedallion = isHomeTop && heroSlideIdx > 0;
+  const hideCenterLogo = isHomeTop && heroSlideIdx === 0;
 
   return (
     <>
@@ -182,20 +198,24 @@ export function Header() {
             </motion.button>
           </div>
 
-          {/* Centro: Medallón circular en el Hero que se achica y rota horizontalmente (rotateY) al logo completo al salir del Hero */}
+          {/* Centro: en Slide 1 del Hero se oculta para no duplicar el logo; entra en Slides 2–4 y rota al logo completo al scrollear */}
           <div
             className={`relative flex h-16 shrink-0 items-center justify-center transition-all duration-300 [perspective:900px] ${
-              showMedallion ? "w-24 sm:w-28" : "w-[172px] sm:w-[205px]"
+              isHomeTop ? "w-24 sm:w-28" : "w-[172px] sm:w-[205px]"
             }`}
           >
             <AnimatePresence mode="wait" initial={false}>
-              {showMedallion ? (
+              {hideCenterLogo ? null : showMedallion ? (
                 <motion.div
                   key="medallion-logo"
-                  initial={{ opacity: 0, scale: 0.72, rotateY: -90 }}
-                  animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+                  initial={{ opacity: 0, scale: 0.68, y: -14 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.65, rotateY: 90 }}
-                  transition={{ duration: 0.32, ease: "easeInOut" }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 280,
+                    damping: 22,
+                  }}
                   style={{ transformStyle: "preserve-3d" }}
                   className="absolute left-1/2 top-1.5 z-20 -translate-x-1/2"
                 >

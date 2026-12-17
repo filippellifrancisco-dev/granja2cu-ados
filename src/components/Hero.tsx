@@ -179,6 +179,13 @@ export function Hero() {
     return () => clearInterval(phraseTimer);
   }, [isCentered]);
 
+  // Comunica al Header la slide activa para ocultar el medallón en Slide 1 y evitar duplicación con el logo grande
+  useEffect(() => {
+    window.dispatchEvent(
+      new CustomEvent<number>("granja2:hero-slide", { detail: activeIdx })
+    );
+  }, [activeIdx]);
+
   // Al cambiar de slide, reiniciamos y reproducimos el video activo ya precargado (cero cortes)
   useEffect(() => {
     videoRefs.current.forEach((video, idx) => {
@@ -207,7 +214,7 @@ export function Hero() {
   return (
     <section id="inicio" className="relative flex flex-col overflow-hidden">
       {/* Escenario cinematográfico a altura exacta de la pantalla (100svh) */}
-      <div className="relative flex h-[100svh] min-h-[640px] w-full flex-col justify-between overflow-hidden bg-[#0B120E] pt-32 sm:pt-36">
+      <div className="relative flex h-[100svh] min-h-[640px] w-full flex-col justify-between overflow-hidden bg-[#0B120E] pt-24 sm:pt-28">
         {/* Los 4 videos permanecen montados y precargados para cambiar de slide sin ningún corte */}
         <div
           aria-hidden="true"
@@ -303,7 +310,7 @@ export function Hero() {
         </div>
 
         {/* Contenedor de contenido con transición limpia y sin saltos entre Slide 1 (centrada) y Slides 2–4 (izquierda) */}
-        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 items-center px-5 py-10 sm:px-8 lg:py-12">
+        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 items-center px-5 py-4 sm:px-8 lg:py-6">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentSlide.id}
@@ -327,14 +334,14 @@ export function Hero() {
             >
               {/* Logo completo únicamente en la Slide 1 */}
               {isCentered && (
-                <div className="mb-6">
+                <div className="mb-4">
                   <Image
                     src="/logo-white.svg"
                     alt="Granja 2 Cuñados - Alimentos frescos"
-                    width={420}
-                    height={105}
+                    width={528}
+                    height={132}
                     preload
-                    className="h-20 w-auto select-none sm:h-24 lg:h-[108px]"
+                    className="h-24 w-auto select-none sm:h-28 lg:h-[132px]"
                   />
                 </div>
               )}
@@ -390,7 +397,7 @@ export function Hero() {
               </h1>
 
               <p
-                className={`mt-5 text-base text-white/92 [text-shadow:0_1px_10px_rgba(0,0,0,0.45)] sm:text-lg ${
+                className={`mt-4 text-base text-white/92 [text-shadow:0_1px_10px_rgba(0,0,0,0.45)] sm:text-lg ${
                   isCentered
                     ? "max-w-xl leading-[1.35]"
                     : "max-w-xl leading-relaxed"
@@ -401,7 +408,7 @@ export function Hero() {
 
               {/* CTAs propios de cada slide (sin resplandores externos) */}
               <div
-                className={`mt-8 flex flex-wrap items-center gap-3.5 ${
+                className={`mt-6 flex flex-wrap items-center gap-3.5 ${
                   isCentered ? "justify-center" : "justify-start"
                 }`}
               >
@@ -437,7 +444,7 @@ export function Hero() {
         </div>
 
         {/* Puntitos de navegación con el gallo posado encima de la slide activa */}
-        <div className="relative z-10 flex w-full items-center justify-center pb-7 pt-8">
+        <div className="relative z-10 flex w-full items-center justify-center pb-6 pt-6">
           <div
             role="tablist"
             aria-label="Seleccionar slide de portada"
