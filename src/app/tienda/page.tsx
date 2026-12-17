@@ -170,7 +170,7 @@ export default function TiendaPage() {
           </div>
 
           {/* 2. Barra de categorías a ancho completo con aire limpio */}
-          <div className="mt-6 flex items-center gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
+          <div className="mt-6 flex items-center gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible sm:pb-0">
             {productCategories.map((category) => {
               const isActive = selectedCategory === category;
               return (
@@ -499,7 +499,7 @@ export default function TiendaPage() {
                 exit={{ opacity: 0, scale: 0.96, y: 12 }}
                 transition={{ type: "spring", stiffness: 320, damping: 28 }}
                 onClick={(e) => e.stopPropagation()}
-                className="relative grid w-full max-w-2xl overflow-hidden rounded-[28px] bg-white sm:grid-cols-2"
+                className="relative grid max-h-[90svh] w-full max-w-2xl overflow-y-auto rounded-[28px] bg-white sm:max-h-none sm:grid-cols-2 sm:overflow-hidden"
               >
                 <button
                   type="button"
@@ -522,7 +522,7 @@ export default function TiendaPage() {
                   </svg>
                 </button>
 
-                <div className="relative aspect-[4/3] bg-[#F5F3EC] p-6 sm:aspect-auto sm:min-h-[340px]">
+                <div className="relative aspect-[16/10] bg-[#F5F3EC] p-4 sm:aspect-auto sm:min-h-[340px] sm:p-6">
                   <div className="relative h-full w-full">
                     <Image
                       src={activeProduct.image}

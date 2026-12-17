@@ -341,13 +341,13 @@ export function Hero() {
                     width={528}
                     height={132}
                     preload
-                    className="h-24 w-auto select-none sm:h-28 lg:h-[132px]"
+                    className="h-[76px] w-auto select-none sm:h-28 lg:h-[132px]"
                   />
                 </div>
               )}
 
               <h1
-                className={`text-4xl font-bold leading-[1.08] text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.42)] sm:text-5xl lg:text-[56px] ${
+                className={`text-[30px] font-bold leading-[1.08] text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.42)] sm:text-5xl lg:text-[56px] ${
                   isCentered ? "" : "max-w-xl lg:max-w-[620px]"
                 }`}
               >
@@ -397,7 +397,7 @@ export function Hero() {
               </h1>
 
               <p
-                className={`mt-4 text-base text-white/92 [text-shadow:0_1px_10px_rgba(0,0,0,0.45)] sm:text-lg ${
+                className={`mt-3.5 text-[15px] text-white/92 [text-shadow:0_1px_10px_rgba(0,0,0,0.45)] sm:mt-4 sm:text-lg ${
                   isCentered
                     ? "max-w-xl leading-[1.35]"
                     : "max-w-xl leading-relaxed"
@@ -408,13 +408,13 @@ export function Hero() {
 
               {/* CTAs propios de cada slide (sin resplandores externos) */}
               <div
-                className={`mt-6 flex flex-wrap items-center gap-3.5 ${
+                className={`mt-5 flex flex-wrap items-center gap-2.5 sm:mt-6 sm:gap-3.5 ${
                   isCentered ? "justify-center" : "justify-start"
                 }`}
               >
                 <Link
                   href={currentSlide.primaryCta.href}
-                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-7 text-base font-semibold text-brand-green transition-colors hover:bg-brand-yellow hover:text-brand-plum"
+                  className="group inline-flex h-11 items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-brand-green transition-colors hover:bg-brand-yellow hover:text-brand-plum sm:h-12 sm:px-7 sm:text-base"
                 >
                   <span>{currentSlide.primaryCta.label}</span>
                   <svg
@@ -434,7 +434,7 @@ export function Hero() {
 
                 <Link
                   href={currentSlide.secondaryCta.href}
-                  className="inline-flex h-12 items-center justify-center rounded-full border border-white/70 bg-[#0A1C13]/35 px-7 text-base font-semibold text-white backdrop-blur-md transition-colors hover:border-brand-green hover:bg-brand-green hover:text-white"
+                  className="inline-flex h-11 items-center justify-center rounded-full border border-white/70 bg-[#0A1C13]/35 px-5 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:border-brand-green hover:bg-brand-green hover:text-white sm:h-12 sm:px-7 sm:text-base"
                 >
                   {currentSlide.secondaryCta.label}
                 </Link>

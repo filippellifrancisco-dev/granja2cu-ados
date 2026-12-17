@@ -91,7 +91,7 @@ export function CartDrawer() {
             animate={{ x: 0, opacity: 1, scale: 1 }}
             exit={{ x: 56, opacity: 0, scale: 0.97 }}
             transition={{ type: "spring", stiffness: 320, damping: 30 }}
-            className="fixed bottom-4 right-4 top-4 z-[80] my-auto flex max-h-[760px] w-[calc(100%-2rem)] max-w-[430px] flex-col sm:bottom-7 sm:right-7 sm:top-7"
+            className="fixed inset-x-3 bottom-3 top-3 z-[80] my-auto flex max-h-[760px] flex-col sm:inset-x-auto sm:bottom-7 sm:right-7 sm:top-7 sm:w-[calc(100%-2rem)] sm:max-w-[430px]"
           >
             {/* Botón de cierre limpio montado en la esquina superior derecha */}
             <motion.button
@@ -101,7 +101,7 @@ export function CartDrawer() {
               whileHover={{ rotate: 90, scale: 1.06 }}
               whileTap={{ scale: 0.92 }}
               transition={{ type: "spring", stiffness: 340, damping: 22 }}
-              className="absolute -right-3 -top-3 z-30 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-brand-green text-white transition-colors hover:bg-brand-red"
+              className="absolute right-3 top-3 z-30 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-2 border-white/80 bg-brand-green text-white transition-colors hover:bg-brand-red sm:-right-3 sm:-top-3 sm:h-9 sm:w-9 sm:border-white"
             >
               <svg
                 className="h-4 w-4"

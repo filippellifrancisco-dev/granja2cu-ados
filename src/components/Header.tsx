@@ -84,7 +84,7 @@ export function Header() {
       <header className="fixed left-0 right-0 top-8 z-[55] w-full px-4 sm:px-6">
         {/* Barra angosta clásica: transparente sobre el Hero y blanca pegada a la barra verde al scrollear */}
         <div
-          className={`relative mx-auto grid h-16 max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-b-2xl rounded-t-none border-x border-b border-t-0 px-4 transition-all duration-300 sm:px-6 ${
+          className={`relative mx-auto grid h-16 max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-b-2xl rounded-t-none border-x border-b border-t-0 px-3 transition-all duration-300 sm:gap-3 sm:px-6 ${
             isTransparent
               ? "border-transparent bg-transparent shadow-none backdrop-blur-none"
               : "border-brand-plum/15 bg-white/95 shadow-[0_6px_20px_rgba(27,33,30,0.06)] backdrop-blur-md"
@@ -201,7 +201,7 @@ export function Header() {
           {/* Centro: en Slide 1 del Hero se oculta para no duplicar el logo; entra en Slides 2–4 y rota al logo completo al scrollear */}
           <div
             className={`relative flex h-16 shrink-0 items-center justify-center transition-all duration-300 [perspective:900px] ${
-              isHomeTop ? "w-24 sm:w-28" : "w-[172px] sm:w-[205px]"
+              isHomeTop ? "w-20 sm:w-28" : "w-[128px] sm:w-[205px]"
             }`}
           >
             <AnimatePresence mode="wait" initial={false}>
@@ -275,7 +275,7 @@ export function Header() {
                         width={210}
                         height={52}
                         preload
-                        className="h-10 w-auto select-none sm:h-12"
+                        className="h-8 w-auto select-none sm:h-12"
                       />
                     </motion.div>
                   </Link>
@@ -349,7 +349,7 @@ export function Header() {
 
             {/* Cápsula unificada Tienda | Carrito: blanca sobre el Hero y verde de marca en la barra blanca */}
             <div
-              className={`inline-flex h-10 items-center rounded-full p-0.5 transition-colors duration-300 ${
+              className={`inline-flex h-9 items-center rounded-full p-0.5 transition-colors duration-300 sm:h-10 ${
                 isTransparent
                   ? "bg-white text-brand-green"
                   : "bg-brand-green text-white"
@@ -357,7 +357,7 @@ export function Header() {
             >
               <Link
                 href="/tienda"
-                className={`inline-flex h-full items-center gap-1.5 rounded-l-full pl-4 pr-3.5 text-[14px] font-bold transition-colors duration-200 ${
+                className={`inline-flex h-full items-center gap-1.5 rounded-l-full pl-3 pr-2.5 text-[13px] font-bold transition-colors duration-200 sm:pl-4 sm:pr-3.5 sm:text-[14px] ${
                   isTransparent
                     ? "text-brand-green hover:bg-brand-green/10"
                     : "text-white hover:bg-white/15"
@@ -386,7 +386,7 @@ export function Header() {
                 aria-label={`Abrir tu pedido${
                   totalItems > 0 ? ` (${totalItems} productos)` : ""
                 }`}
-                className={`relative inline-flex h-full cursor-pointer items-center justify-center rounded-r-full pl-3 pr-3.5 transition-colors duration-200 ${
+                className={`relative inline-flex h-full cursor-pointer items-center justify-center rounded-r-full pl-2.5 pr-3 transition-colors duration-200 sm:pl-3 sm:pr-3.5 ${
                   isTransparent
                     ? "text-brand-plum hover:bg-brand-green/10 hover:text-brand-green"
                     : "text-white hover:bg-white/15"
@@ -424,7 +424,9 @@ export function Header() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.98 }}
               transition={{ type: "spring", stiffness: 320, damping: 26 }}
-              className="mx-auto mt-10 max-w-6xl overflow-hidden rounded-2xl border border-brand-plum/15 bg-white/98 p-4 shadow-[0_12px_28px_rgba(27,33,30,0.08)] backdrop-blur-md lg:hidden"
+              className={`mx-auto max-w-6xl overflow-hidden rounded-2xl border border-brand-plum/15 bg-white/98 p-4 shadow-[0_12px_28px_rgba(27,33,30,0.08)] backdrop-blur-md lg:hidden ${
+                showMedallion ? "mt-10" : "mt-2.5"
+              }`}
             >
               <nav
                 aria-label="Navegación móvil"
