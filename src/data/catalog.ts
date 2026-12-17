@@ -410,20 +410,20 @@ export const catalogProducts: Product[] = [
     "id": "combo-proteico-x-15kg",
     "name": "Combo proteico x 15kg",
     "category": "Congelados",
-    "unit": "Por kilo",
-    "price": 6600,
-    "description": "COMBO PROTEICO $99.000 | 15 KG DE CARNE + 2 MAPLES DE HUEVOS DE REGALO Llevate 15 kg de productos cárnicos congelados + 2 maples de huevos de regalo por $99.000.",
+    "unit": "Combo x 15 kg ($6.600/kg)",
+    "price": 99000,
+    "description": "Incluye 5 kg de supremas congeladas, 5 kg de cuarto trasero congelado, 5 kg de bondiola feteada congelada y 2 maples de huevos de regalo.",
     "image": "/images/catalog/combo-proteico-x-15kg.png",
     "badge": "Más pedido",
     "badgeTone": "green"
   },
   {
     "id": "combo-proteina",
-    "name": "Combo proteína",
+    "name": "Combo proteína x 15kg",
     "category": "Congelados",
-    "unit": "Por kilo",
-    "price": 6600,
-    "description": "Llevate 15 kg de productos cárnicos congelados + 1 maple de huevos de regalo por $99.000. (valor publicado equivale a 1kg del producto) ¿QUÉ INCLUYE EL COMBO?.",
+    "unit": "Combo x 15 kg ($6.600/kg)",
+    "price": 99000,
+    "description": "Incluye 5 kg de supremas congeladas, 5 kg de cuarto trasero congelado, 5 kg de costillitas de cerdo + pechito en tiras y 1 maple de huevos de regalo.",
     "image": "/images/catalog/combo-proteina.png"
   }
 ];

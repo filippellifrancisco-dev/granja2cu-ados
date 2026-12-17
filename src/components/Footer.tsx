@@ -211,49 +211,71 @@ export function Footer() {
         </motion.div>
       </div>
 
-      {/* Barra inferior full-width con separación sutil + firma fili. */}
+      {/* Barra inferior full-width con separación sutil + acceso a gestión + firma fili. */}
       <div className="border-t border-white/15 bg-black/15 text-white">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-3.5 text-xs sm:flex-row sm:px-8">
           <p className="font-medium text-white/95">
             © 2026 Granja 2 Cuñados · Todos los derechos reservados.
           </p>
 
-          <a
-            href="https://fili.codes/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-xs font-medium text-white/90 transition-opacity hover:text-white hover:opacity-100"
-          >
-            <span>Creado por</span>
-            <svg
-              viewBox="37 80 212 128"
-              aria-label="fili."
-              className="h-4 w-auto text-white"
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/admin"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:border-white hover:bg-white hover:text-brand-green"
             >
-              <g>
-                <path
-                  fill="currentColor"
-                  d="M49.97,132.69h-3.6c-4.8,0-8.74-3.77-8.74-8.57s3.94-8.74,8.74-8.74h3.6v-6.68c0-9.94,2.57-17.48,7.37-22.28,4.8-4.8,11.48-7.2,20.39-7.2,4.11,0,7.54.34,10.45.86,3.77.51,7.2,3.94,7.2,8.57s-3.94,8.74-8.74,8.57c-1.2-.17-2.91-.34-4.28-.34-7.88,0-12,4.28-12,13.71v4.97h16.11c4.97,0,8.74,3.77,8.74,8.57s-3.94,8.57-8.74,8.57h-15.76v63.23c0,5.65-4.63,10.28-10.45,10.28s-10.28-4.63-10.28-10.28v-63.23Z"
-                />
-                <path
-                  fill="currentColor"
-                  d="M104.61,92.9c0-6.36,5.1-11.29,11.55-11.29s11.63,4.94,11.63,11.29-5.1,11.29-11.63,11.29-11.55-5.02-11.55-11.29ZM105.79,196.06v-70.19c0-6.69,4.02-10.96,10.37-10.96s10.46,4.27,10.46,11.04v70.11c0,6.78-4.1,10.96-10.46,10.96s-10.37-4.18-10.37-10.96Z"
-                />
-                <path
-                  fill="currentColor"
-                  d="M144.69,196.06v-102.15c0-7.03,4.35-10.96,10.46-10.96s10.37,3.93,10.37,10.96v102.15c0,7.03-4.27,10.96-10.37,10.96s-10.46-3.93-10.46-10.96Z"
-                />
-                <path
-                  fill="currentColor"
-                  d="M182.59,92.9c0-6.36,5.1-11.29,11.55-11.29s11.63,4.94,11.63,11.29-5.1,11.29-11.63,11.29-11.55-5.02-11.55-11.29ZM183.76,196.06v-70.19c0-6.69,4.02-10.96,10.37-10.96s10.46,4.27,10.46,11.04v70.11c0,6.78-4.1,10.96-10.46,10.96s-10.37-4.18-10.37-10.96Z"
-                />
-                <path
-                  fill="currentColor"
-                  d="M224.59,194.21c0-6.69,5.27-12.05,12.05-12.05s11.96,5.35,11.96,12.05-5.27,12.05-11.96,12.05-12.05-5.27-12.05-12.05Z"
-                />
-              </g>
-            </svg>
-          </a>
+              <svg
+                className="h-3.5 w-3.5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.1"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <span>Panel de gestión</span>
+            </Link>
+
+            <a
+              href="https://fili.codes/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-xs font-medium text-white/90 transition-opacity hover:text-white hover:opacity-100"
+            >
+              <span>Creado por</span>
+              <svg
+                viewBox="37 80 212 128"
+                aria-label="fili."
+                className="h-4 w-auto text-white"
+              >
+                <g>
+                  <path
+                    fill="currentColor"
+                    d="M49.97,132.69h-3.6c-4.8,0-8.74-3.77-8.74-8.57s3.94-8.74,8.74-8.74h3.6v-6.68c0-9.94,2.57-17.48,7.37-22.28,4.8-4.8,11.48-7.2,20.39-7.2,4.11,0,7.54.34,10.45.86,3.77.51,7.2,3.94,7.2,8.57s-3.94,8.74-8.74,8.57c-1.2-.17-2.91-.34-4.28-.34-7.88,0-12,4.28-12,13.71v4.97h16.11c4.97,0,8.74,3.77,8.74,8.57s-3.94,8.57-8.74,8.57h-15.76v63.23c0,5.65-4.63,10.28-10.45,10.28s-10.28-4.63-10.28-10.28v-63.23Z"
+                  />
+                  <path
+                    fill="currentColor"
+                    d="M104.61,92.9c0-6.36,5.1-11.29,11.55-11.29s11.63,4.94,11.63,11.29-5.1,11.29-11.63,11.29-11.55-5.02-11.55-11.29ZM105.79,196.06v-70.19c0-6.69,4.02-10.96,10.37-10.96s10.46,4.27,10.46,11.04v70.11c0,6.78-4.1,10.96-10.46,10.96s-10.37-4.18-10.37-10.96Z"
+                  />
+                  <path
+                    fill="currentColor"
+                    d="M144.69,196.06v-102.15c0-7.03,4.35-10.96,10.46-10.96s10.37,3.93,10.37,10.96v102.15c0,7.03-4.27,10.96-10.37,10.96s-10.46-3.93-10.46-10.96Z"
+                  />
+                  <path
+                    fill="currentColor"
+                    d="M182.59,92.9c0-6.36,5.1-11.29,11.55-11.29s11.63,4.94,11.63,11.29-5.1,11.29-11.63,11.29-11.55-5.02-11.55-11.29ZM183.76,196.06v-70.19c0-6.69,4.02-10.96,10.37-10.96s10.46,4.27,10.46,11.04v70.11c0,6.78-4.1,10.96-10.46,10.96s-10.37-4.18-10.37-10.96Z"
+                  />
+                  <path
+                    fill="currentColor"
+                    d="M224.59,194.21c0-6.69,5.27-12.05,12.05-12.05s11.96,5.35,11.96,12.05-5.27,12.05-11.96,12.05-12.05-5.27-12.05-12.05Z"
+                  />
+                </g>
+              </svg>
+            </a>
+          </div>
         </div>
       </div>
     </footer>

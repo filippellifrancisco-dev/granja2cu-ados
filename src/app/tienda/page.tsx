@@ -26,6 +26,7 @@ export default function TiendaPage() {
     useState<ProductCategory>("Todas");
   const [search, setSearch] = useState("");
   const [activeProduct, setActiveProduct] = useState<Product | null>(null);
+  const [loadedImages, setLoadedImages] = useState<Record<string, boolean>>({});
   const { items, totalItems, subtotal, addItem, updateQuantity, openCart } =
     useCart();
 
@@ -84,86 +85,46 @@ export default function TiendaPage() {
         />
 
         <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-          {/* 1. Título y bajada limpios, sin ruido a la derecha */}
-          <div className="max-w-2xl">
-            <h1 className="text-3xl font-bold leading-[1.08] text-brand-plum sm:text-[42px]">
-              Elegí tus cortes en el{" "}
-              <span className="relative inline-block text-brand-green">
-                mostrador
-                <svg
-                  viewBox="0 0 210 12"
-                  fill="none"
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-1.5 left-0 w-full"
-                >
-                  <motion.path
-                    d="M3 8.5C58 2.5 148 2.5 207 8"
-                    stroke="#EDD43E"
-                    strokeWidth="4.5"
-                    strokeLinecap="round"
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ duration: 0.8, ease: "easeOut" }}
-                  />
-                </svg>
-              </span>
-            </h1>
-
-            <p className="mt-2.5 text-[15px] leading-relaxed text-brand-plum/70">
-              Media res, troceo, envasados al vacío, cerdo, embutidos y
-              congelados listos para despachar a tu comercio o retirar en
-              sucursal.
-            </p>
-          </div>
-
-          {/* 2. Barra de herramientas del catálogo: Categorías a la izquierda + Buscador integrado a la derecha */}
-          <div className="mt-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:overflow-visible lg:pb-0">
-              {productCategories.map((category) => {
-                const isActive = selectedCategory === category;
-                return (
-                  <motion.button
-                    key={category}
-                    type="button"
-                    whileTap={{ scale: 0.96 }}
-                    onClick={() => setSelectedCategory(category)}
-                    className={`relative inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-[13px] font-semibold transition-colors duration-200 ${
-                      isActive
-                        ? "text-white"
-                        : "border border-brand-plum/12 bg-white text-brand-plum/80 hover:border-brand-green/50 hover:text-brand-green"
-                    }`}
+          {/* 1. Título + buscador alineados a la misma altura (cero superposición) */}
+          <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+            <div className="max-w-2xl">
+              <h1 className="text-3xl font-bold leading-[1.08] text-brand-plum sm:text-[42px]">
+                Elegí tus cortes en el{" "}
+                <span className="relative inline-block text-brand-green">
+                  mostrador
+                  <svg
+                    viewBox="0 0 210 12"
+                    fill="none"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -bottom-1.5 left-0 w-full"
                   >
-                    {isActive && (
-                      <motion.span
-                        layoutId="store-category-pill"
-                        transition={{
-                          type: "spring",
-                          stiffness: 360,
-                          damping: 28,
-                        }}
-                        className="absolute inset-0 rounded-full bg-brand-green"
-                      />
-                    )}
-                    <span className="relative z-10">{category}</span>
-                    <span
-                      className={`relative z-10 text-[11px] font-medium ${
-                        isActive ? "text-white/80" : "text-brand-plum/45"
-                      }`}
-                    >
-                      {categoryCounts[category] ?? 0}
-                    </span>
-                  </motion.button>
-                );
-              })}
+                    <motion.path
+                      d="M3 8.5C58 2.5 148 2.5 207 8"
+                      stroke="#EDD43E"
+                      strokeWidth="4.5"
+                      strokeLinecap="round"
+                      initial={{ pathLength: 0 }}
+                      animate={{ pathLength: 1 }}
+                      transition={{ duration: 0.8, ease: "easeOut" }}
+                    />
+                  </svg>
+                </span>
+              </h1>
+
+              <p className="mt-2.5 text-[15px] leading-relaxed text-brand-plum/70">
+                Media res, troceo, envasados al vacío, pollo, cerdo, embutidos y
+                congelados listos para despachar a tu comercio o retirar en
+                sucursal.
+              </p>
             </div>
 
-            {/* Buscador compacto alineado a la misma altura que las categorías */}
-            <div className="relative flex h-9 w-full shrink-0 items-center rounded-full border border-brand-plum/15 bg-white px-3.5 transition-colors focus-within:border-brand-green lg:w-56 xl:w-64">
+            {/* Buscador limpio a la derecha del encabezado */}
+            <div className="relative flex h-10 w-full shrink-0 items-center rounded-full border border-brand-plum/15 bg-white px-4 transition-colors focus-within:border-brand-green lg:w-72">
               <label htmlFor="store-search" className="sr-only">
                 Buscar productos
               </label>
               <svg
-                className="h-3.5 w-3.5 shrink-0 text-brand-plum/50"
+                className="h-4 w-4 shrink-0 text-brand-plum/50"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -181,7 +142,7 @@ export default function TiendaPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Buscar corte o caja..."
-                className="h-full w-full bg-transparent px-2.5 text-[13px] font-medium text-brand-plum placeholder:text-brand-plum/45 focus:outline-none"
+                className="h-full w-full bg-transparent px-2.5 text-sm font-medium text-brand-plum placeholder:text-brand-plum/45 focus:outline-none"
               />
               {search && (
                 <button
@@ -206,6 +167,46 @@ export default function TiendaPage() {
                 </button>
               )}
             </div>
+          </div>
+
+          {/* 2. Barra de categorías a ancho completo con aire limpio */}
+          <div className="mt-6 flex items-center gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
+            {productCategories.map((category) => {
+              const isActive = selectedCategory === category;
+              return (
+                <motion.button
+                  key={category}
+                  type="button"
+                  whileTap={{ scale: 0.96 }}
+                  onClick={() => setSelectedCategory(category)}
+                  className={`relative inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-[13px] font-semibold transition-colors duration-200 ${
+                    isActive
+                      ? "text-white"
+                      : "border border-brand-plum/12 bg-white text-brand-plum/80 hover:border-brand-green/50 hover:text-brand-green"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="store-category-pill"
+                      transition={{
+                        type: "spring",
+                        stiffness: 360,
+                        damping: 28,
+                      }}
+                      className="absolute inset-0 rounded-full bg-brand-green"
+                    />
+                  )}
+                  <span className="relative z-10">{category}</span>
+                  <span
+                    className={`relative z-10 text-[11px] font-medium ${
+                      isActive ? "text-white/80" : "text-brand-plum/45"
+                    }`}
+                  >
+                    {categoryCounts[category] ?? 0}
+                  </span>
+                </motion.button>
+              );
+            })}
           </div>
 
           {/* 3. Barra horizontal de envío sin cargo debajo de las categorías (ancho completo, aireado y sin solapamientos) */}
@@ -343,12 +344,29 @@ export default function TiendaPage() {
                       className="relative aspect-[4/3] w-full cursor-pointer overflow-hidden bg-[#F5F3EC] p-4 text-left"
                     >
                       <div className="relative h-full w-full">
+                        {!loadedImages[product.id] && (
+                          <div
+                            aria-hidden="true"
+                            className="absolute inset-1 animate-pulse rounded-2xl bg-[#EAE6DA]"
+                          />
+                        )}
                         <Image
                           src={product.image}
                           alt={product.name}
                           fill
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
+                          onLoad={() =>
+                            setLoadedImages((prev) =>
+                              prev[product.id]
+                                ? prev
+                                : { ...prev, [product.id]: true }
+                            )
+                          }
+                          className={`object-contain mix-blend-multiply transition-all duration-500 group-hover:scale-105 ${
+                            loadedImages[product.id]
+                              ? "opacity-100"
+                              : "opacity-0"
+                          }`}
                         />
                       </div>
 

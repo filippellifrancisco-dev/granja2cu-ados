@@ -11,7 +11,7 @@ export const SITE_URL =
       : "https://granja2cunados.com.ar");
 
 export const DEFAULT_OG_IMAGE = {
-  url: "/images/og-cover.jpg",
+  url: "/images/og-cover.jpg?v=2",
   width: 1200,
   height: 630,
   type: "image/jpeg",
